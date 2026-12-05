@@ -1,0 +1,292 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://enginefinders.co.uk/#organization",
+      "name": "Engine Finders",
+      "url": "https://enginefinders.co.uk/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://enginefinders.co.uk/#website",
+      "url": "https://enginefinders.co.uk/",
+      "name": "Engine Finders",
+      "publisher": {
+        "@id": "https://enginefinders.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://enginefinders.co.uk/land-rover-engines-kingston-upon-hull#webpage",
+      "url": "https://enginefinders.co.uk/land-rover-engines-kingston-upon-hull",
+      "name": "Land Rover Engines Kingston upon Hull | Used, Reconditioned & Rebuilt",
+      "headline": "Land Rover Engines for Sale in Kingston upon Hull",
+      "description": "Land Rover engines in Kingston upon Hull: selected used from £2,895, reconditioned from £3,395, rebuilt & fitted from £3,995. Compare quotes.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://enginefinders.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://enginefinders.co.uk/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://enginefinders.co.uk/land-rover-engines-kingston-upon-hull#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://enginefinders.co.uk/land-rover-engines-kingston-upon-hull#service"
+      },
+      "mentions": [
+        {
+          "@id": "https://enginefinders.co.uk/land-rover-engines-kingston-upon-hull#engine-pricing"
+        },
+        {
+          "@id": "https://enginefinders.co.uk/land-rover-engines-kingston-upon-hull#models"
+        }
+      ],
+      "hasPart": {
+        "@id": "https://enginefinders.co.uk/land-rover-engines-kingston-upon-hull#faq"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://enginefinders.co.uk/land-rover-engines-kingston-upon-hull#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://enginefinders.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Land Rover Engines",
+          "item": "https://enginefinders.co.uk/land-rover-engines"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kingston upon Hull",
+          "item": "https://enginefinders.co.uk/land-rover-engines-kingston-upon-hull"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://enginefinders.co.uk/land-rover-engines-kingston-upon-hull#service",
+      "name": "Land Rover engine quote comparison in Kingston upon Hull",
+      "serviceType": "Independent engine supplier quote comparison",
+      "provider": {
+        "@id": "https://enginefinders.co.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Kingston upon Hull, United Kingdom"
+      },
+      "description": "Compare used, reconditioned and rebuilt supply-and-fit engine options from independent UK suppliers. Suppliers confirm compatibility, availability, prices, service scope and warranty.",
+      "url": "https://enginefinders.co.uk/land-rover-engines-kingston-upon-hull"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://enginefinders.co.uk/land-rover-engines-kingston-upon-hull#engine-pricing",
+      "name": "Land Rover engine guide prices in Kingston upon Hull",
+      "numberOfItems": 14,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "224DT — 2.2L TD4 / SD4 Diesel",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "22DT — 2.2L Puma Diesel",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "204DTD — 2.0L Ingenium Diesel",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "204DTA — 2.0L Twin-Turbo Diesel",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "204DTY — 2.0L Ingenium Diesel MHEV",
+          "description": "Indicative starting prices: used engine only £3,400; reconditioned engine only £3,900; rebuilt supply and fit £4,500. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "306DT — 3.0L TDV6 / SDV6 Diesel",
+          "description": "Indicative starting prices: used engine only £3,395; reconditioned engine only £3,895; rebuilt supply and fit £4,495. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "DT306 — 3.0L Ingenium Diesel",
+          "description": "Indicative starting prices: used engine only £4,900; reconditioned engine only £5,400; rebuilt supply and fit £6,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "448DT — 4.4L SDV8 Diesel",
+          "description": "Indicative starting prices: used engine only £5,895; reconditioned engine only £6,395; rebuilt supply and fit £6,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "204PT — 2.0L Turbo Petrol",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "PT204 — 2.0L Ingenium Petrol",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "PT153 — 1.5L Petrol / PHEV",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "PT306 — 3.0L Ingenium Petrol",
+          "description": "Indicative starting prices: used engine only £4,400; reconditioned engine only £4,900; rebuilt supply and fit £5,500. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "306PS — 3.0L Supercharged Petrol",
+          "description": "Indicative starting prices: used engine only £3,895; reconditioned engine only £4,395; rebuilt supply and fit £4,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "508PS — 5.0L Supercharged V8 Petrol",
+          "description": "Indicative starting prices: used engine only £5,895; reconditioned engine only £6,395; rebuilt supply and fit £6,995. GBP. Final total and service scope confirmed by supplier."
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://enginefinders.co.uk/land-rover-engines-kingston-upon-hull#models",
+      "name": "Land Rover model engine pages",
+      "numberOfItems": 6,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "WebPage",
+            "name": "Freelander engine options",
+            "url": "https://enginefinders.co.uk/land-rover-freelander-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "WebPage",
+            "name": "Discovery Sport engine options",
+            "url": "https://enginefinders.co.uk/land-rover-discovery-sport-engine"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "WebPage",
+            "name": "Discovery engine options",
+            "url": "https://enginefinders.co.uk/land-rover-discovery-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "WebPage",
+            "name": "Defender engine options",
+            "url": "https://enginefinders.co.uk/land-rover-defender-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "WebPage",
+            "name": "Range Rover engine options",
+            "url": "https://enginefinders.co.uk/range-rover-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "WebPage",
+            "name": "Range Rover Sport engine options",
+            "url": "https://enginefinders.co.uk/range-rover-sport-engines"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://enginefinders.co.uk/land-rover-engines-kingston-upon-hull#faq",
+      "name": "Frequently asked engine questions",
+      "hasPart": [
+        {
+          "@type": "Question",
+          "name": "Does this page also cover Range Rover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Land Rover city enquiry includes Range Rover, Range Rover Sport, Evoque and Velar. The exact generation, engine and hybrid specification still need checking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I have an engine delivered to my garage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask suppliers to quote against the full postcode. Confirm access, unloading, delivery timing and whether the garage can receive a pallet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I request supply and fitting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. State that you need supply and fit, then confirm the workshop address, recovery, labour, diagnostics and consumables included."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a matching engine code guarantee fitment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Confirm the full variant, revision, generation, gearbox, emissions equipment, ancillaries and electronics with the supplier and installer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who provides the warranty?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The supplier you choose sets the terms. Obtain them in writing and check coverage, exclusions, fitting conditions and claims procedure."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://enginefinders.co.uk/#organization",
+      "name": "Engine Finders",
+      "url": "https://enginefinders.co.uk/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://enginefinders.co.uk/#website",
+      "url": "https://enginefinders.co.uk/",
+      "name": "Engine Finders",
+      "publisher": {
+        "@id": "https://enginefinders.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://enginefinders.co.uk/bmw-engines-belfast#webpage",
+      "url": "https://enginefinders.co.uk/bmw-engines-belfast",
+      "name": "BMW Engines Belfast | Replacement & Reconditioned Options",
+      "headline": "BMW Engines for Sale in Belfast",
+      "description": "BMW engines in Belfast: selected used from £900, reconditioned from £1,400, rebuilt & fitted from £2,000. Compare quotes.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://enginefinders.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://enginefinders.co.uk/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://enginefinders.co.uk/bmw-engines-belfast#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://enginefinders.co.uk/bmw-engines-belfast#service"
+      },
+      "mentions": [
+        {
+          "@id": "https://enginefinders.co.uk/bmw-engines-belfast#engine-pricing"
+        },
+        {
+          "@id": "https://enginefinders.co.uk/bmw-engines-belfast#models"
+        }
+      ],
+      "hasPart": {
+        "@id": "https://enginefinders.co.uk/bmw-engines-belfast#faq"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://enginefinders.co.uk/bmw-engines-belfast#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://enginefinders.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BMW Engines",
+          "item": "https://enginefinders.co.uk/bmw-engines"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Belfast",
+          "item": "https://enginefinders.co.uk/bmw-engines-belfast"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://enginefinders.co.uk/bmw-engines-belfast#service",
+      "name": "BMW engine quote comparison in Belfast",
+      "serviceType": "Independent engine supplier quote comparison",
+      "provider": {
+        "@id": "https://enginefinders.co.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Belfast, United Kingdom"
+      },
+      "description": "Compare used, reconditioned and rebuilt supply-and-fit engine options from independent UK suppliers. Suppliers confirm compatibility, availability, prices, service scope and warranty.",
+      "url": "https://enginefinders.co.uk/bmw-engines-belfast"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://enginefinders.co.uk/bmw-engines-belfast#engine-pricing",
+      "name": "BMW engine guide prices in Belfast",
+      "numberOfItems": 20,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "M47 — 2.0L Diesel",
+          "description": "Indicative starting prices: used engine only £900; reconditioned engine only £1,400; rebuilt supply and fit £2,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "N47 — 2.0L Diesel",
+          "description": "Indicative starting prices: used engine only £900; reconditioned engine only £1,400; rebuilt supply and fit £2,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "M57 — 2.5–3.0L Diesel",
+          "description": "Indicative starting prices: used engine only £3,900; reconditioned engine only £4,400; rebuilt supply and fit £5,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "N57 — 3.0L Diesel",
+          "description": "Indicative starting prices: used engine only £3,900; reconditioned engine only £4,400; rebuilt supply and fit £5,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "B37 — 1.5L Diesel",
+          "description": "Indicative starting prices: used engine only £1,900; reconditioned engine only £2,400; rebuilt supply and fit £3,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "B47 — 2.0L Diesel",
+          "description": "Indicative starting prices: used engine only £2,400; reconditioned engine only £2,900; rebuilt supply and fit £3,500. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "B57 — 3.0L Diesel",
+          "description": "Indicative starting prices: used engine only £3,900; reconditioned engine only £4,400; rebuilt supply and fit £5,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "N13 — 1.6L Turbo Petrol",
+          "description": "Indicative starting prices: used engine only £1,900; reconditioned engine only £2,400; rebuilt supply and fit £3,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "N20 — 2.0L Turbo Petrol",
+          "description": "Indicative starting prices: used engine only £2,900; reconditioned engine only £3,400; rebuilt supply and fit £4,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "N43 — 1.6–2.0L Petrol",
+          "description": "Indicative starting prices: used engine only £2,900; reconditioned engine only £3,400; rebuilt supply and fit £4,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "N46 — 1.8–2.0L Petrol",
+          "description": "Indicative starting prices: used engine only £2,900; reconditioned engine only £3,400; rebuilt supply and fit £4,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "N52 — 2.5–3.0L Petrol",
+          "description": "Indicative starting prices: used engine only £4,900; reconditioned engine only £5,400; rebuilt supply and fit £6,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "N53 — 2.5–3.0L Petrol",
+          "description": "Indicative starting prices: used engine only £4,900; reconditioned engine only £5,400; rebuilt supply and fit £6,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "N54 — 3.0L Turbo Petrol",
+          "description": "Indicative starting prices: used engine only £4,900; reconditioned engine only £5,400; rebuilt supply and fit £6,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "N55 — 3.0L Turbo Petrol",
+          "description": "Indicative starting prices: used engine only £4,900; reconditioned engine only £5,400; rebuilt supply and fit £6,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "N63 — 4.4L V8 Petrol",
+          "description": "Indicative starting prices: used engine only £5,900; reconditioned engine only £6,400; rebuilt supply and fit £7,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "B38 — 1.2–1.5L Turbo Petrol",
+          "description": "Indicative starting prices: used engine only £1,900; reconditioned engine only £2,400; rebuilt supply and fit £3,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "B48 — 2.0L Turbo Petrol",
+          "description": "Indicative starting prices: used engine only £2,900; reconditioned engine only £3,400; rebuilt supply and fit £4,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "B58 — 3.0L Turbo Petrol",
+          "description": "Indicative starting prices: used engine only £5,900; reconditioned engine only £6,400; rebuilt supply and fit £7,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "S55 — 3.0L M Twin-Turbo Petrol",
+          "description": "Indicative starting prices: used engine only £5,900; reconditioned engine only £6,400; rebuilt supply and fit £7,000. GBP. Final total and service scope confirmed by supplier."
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://enginefinders.co.uk/bmw-engines-belfast#models",
+      "name": "BMW model engine pages",
+      "numberOfItems": 6,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "WebPage",
+            "name": "X3 engine options",
+            "url": "https://enginefinders.co.uk/bmw-x3-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "WebPage",
+            "name": "X5 engine options",
+            "url": "https://enginefinders.co.uk/bmw-x5-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "WebPage",
+            "name": "X1 engine options",
+            "url": "https://enginefinders.co.uk/bmw-x1-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "WebPage",
+            "name": "3 Series engine options",
+            "url": "https://enginefinders.co.uk/bmw-3-series-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "WebPage",
+            "name": "1 Series engine options",
+            "url": "https://enginefinders.co.uk/bmw-1-series-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "WebPage",
+            "name": "5 Series engine options",
+            "url": "https://enginefinders.co.uk/bmw-5-series-engines"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://enginefinders.co.uk/bmw-engines-belfast#faq",
+      "name": "Frequently asked engine questions",
+      "hasPart": [
+        {
+          "@type": "Question",
+          "name": "Can I buy a used BMW engine for delivery to Belfast?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can submit an enquiry for a used BMW engine and provide the full delivery postcode. Availability and delivery arrangements are confirmed by the responding supplier. Ask for donor history, inspection evidence, included parts, VAT, delivery cost and warranty terms before ordering."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are reconditioned BMW engines available in Belfast?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Submit a separate request for a reconditioned unit. Ask the supplier to describe the work carried out, components replaced, testing completed and warranty coverage. Do not assume that a reconditioned label means every component has been renewed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I have my existing engine rebuilt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can ask whether a responding specialist offers own-engine inspection and rebuilding. The business must confirm whether the damage is repairable, where the work takes place, the inspection charge and how extra work is authorised. This is different from buying a rebuilt replacement engine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the rebuilt price include fitting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The named indicative reference on this page relates to a supplier-specific full-service route for the stated engine application and includes VAT in that source. It is not a guaranteed quote for every vehicle or every supplier. Confirm the exact scope, vehicle, ancillaries, transport and any damage-related extras in writing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can my local garage fit an engine I source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask the supplier whether it will supply to your chosen garage and whether the warranty permits third-party installation. Give the garage the full engine specification and included-parts list before ordering. The garage should confirm it can complete the installation and any coding or diagnostic work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What warranty will I receive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The supplier sets the warranty for the engine it sells and the work it performs. Request the written terms, including duration, covered components, exclusions, installation conditions, maintenance requirements and claims procedure. If a separate garage fits the engine, clarify how the supplier and installer divide responsibility."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Engine Finders supply or fit the engine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Engine Finders connects customers with independent suppliers. The selected supplier confirms the engine, price, delivery and warranty; any fitting is arranged with the business that agrees to carry out that work."
+          }
+        }
+      ]
+    }
+  ]
+}

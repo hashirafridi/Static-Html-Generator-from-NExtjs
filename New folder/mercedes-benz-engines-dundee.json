@@ -1,0 +1,328 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://enginefinders.co.uk/#organization",
+      "name": "Engine Finders",
+      "url": "https://enginefinders.co.uk/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://enginefinders.co.uk/#website",
+      "url": "https://enginefinders.co.uk/",
+      "name": "Engine Finders",
+      "publisher": {
+        "@id": "https://enginefinders.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://enginefinders.co.uk/mercedes-benz-engines-dundee#webpage",
+      "url": "https://enginefinders.co.uk/mercedes-benz-engines-dundee",
+      "name": "Mercedes-Benz Engines in Dundee | Used & Rebuilt Options",
+      "headline": "Mercedes-Benz Engines for Sale in Dundee",
+      "description": "Mercedes-Benz engines in Dundee: selected used from £2,900, reconditioned from £3,400, rebuilt & fitted from £4,000. Compare quotes.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://enginefinders.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://enginefinders.co.uk/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://enginefinders.co.uk/mercedes-benz-engines-dundee#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://enginefinders.co.uk/mercedes-benz-engines-dundee#service"
+      },
+      "mentions": [
+        {
+          "@id": "https://enginefinders.co.uk/mercedes-benz-engines-dundee#engine-pricing"
+        },
+        {
+          "@id": "https://enginefinders.co.uk/mercedes-benz-engines-dundee#models"
+        }
+      ],
+      "hasPart": {
+        "@id": "https://enginefinders.co.uk/mercedes-benz-engines-dundee#faq"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://enginefinders.co.uk/mercedes-benz-engines-dundee#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://enginefinders.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Mercedes-Benz Engines",
+          "item": "https://enginefinders.co.uk/mercedes-benz-engines"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Dundee",
+          "item": "https://enginefinders.co.uk/mercedes-benz-engines-dundee"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://enginefinders.co.uk/mercedes-benz-engines-dundee#service",
+      "name": "Mercedes-Benz engine quote comparison in Dundee",
+      "serviceType": "Independent engine supplier quote comparison",
+      "provider": {
+        "@id": "https://enginefinders.co.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Dundee, United Kingdom"
+      },
+      "description": "Compare used, reconditioned and rebuilt supply-and-fit engine options from independent UK suppliers. Suppliers confirm compatibility, availability, prices, service scope and warranty.",
+      "url": "https://enginefinders.co.uk/mercedes-benz-engines-dundee"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://enginefinders.co.uk/mercedes-benz-engines-dundee#engine-pricing",
+      "name": "Mercedes-Benz engine guide prices in Dundee",
+      "numberOfItems": 20,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "OM611 — 2.2L Diesel",
+          "description": "Indicative starting prices: used engine only £2,900; reconditioned engine only £3,400; rebuilt supply and fit £4,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "OM646 — 2.2L Diesel",
+          "description": "Indicative starting prices: used engine only £2,900; reconditioned engine only £3,400; rebuilt supply and fit £4,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "OM651 — 1.8–2.2L Diesel",
+          "description": "Indicative starting prices: used engine only £2,900; reconditioned engine only £3,400; rebuilt supply and fit £4,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "OM654 — 1.6–2.0L Diesel",
+          "description": "Indicative starting prices: used engine only £2,900; reconditioned engine only £3,400; rebuilt supply and fit £4,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "OM642 — 3.0L V6 Diesel",
+          "description": "Indicative starting prices: used engine only £3,900; reconditioned engine only £4,400; rebuilt supply and fit £5,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "OM656 — 2.9L Six-Cylinder Diesel",
+          "description": "Indicative starting prices: used engine only £3,900; reconditioned engine only £4,400; rebuilt supply and fit £5,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "OM607 — 1.5L Diesel",
+          "description": "Indicative starting prices: used engine only £2,900; reconditioned engine only £3,400; rebuilt supply and fit £4,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "OM608 — 1.5L Diesel",
+          "description": "Indicative starting prices: used engine only £2,900; reconditioned engine only £3,400; rebuilt supply and fit £4,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "OM622 — 1.6–1.7L Diesel",
+          "description": "Indicative starting prices: used engine only £2,400; reconditioned engine only £2,900; rebuilt supply and fit £3,500. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "OM626 — 1.6L Diesel",
+          "description": "Indicative starting prices: used engine only £2,400; reconditioned engine only £2,900; rebuilt supply and fit £3,500. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "M271 — 1.6–1.8L Petrol",
+          "description": "Indicative starting prices: used engine only £4,900; reconditioned engine only £5,400; rebuilt supply and fit £6,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "M270 — 1.6–2.0L Turbo Petrol",
+          "description": "Indicative starting prices: used engine only £4,900; reconditioned engine only £5,400; rebuilt supply and fit £6,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "M274 — 1.6–2.0L Turbo Petrol",
+          "description": "Indicative starting prices: used engine only £4,900; reconditioned engine only £5,400; rebuilt supply and fit £6,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "M260 — 2.0L Turbo Petrol",
+          "description": "Indicative starting prices: used engine only £4,900; reconditioned engine only £5,400; rebuilt supply and fit £6,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "name": "M264 — 1.5–2.0L Turbo Petrol",
+          "description": "Indicative starting prices: used engine only £4,900; reconditioned engine only £5,400; rebuilt supply and fit £6,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "name": "M282 — 1.3L Turbo Petrol",
+          "description": "Indicative starting prices: used engine only £4,900; reconditioned engine only £5,400; rebuilt supply and fit £6,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "name": "M276 — 3.0–3.5L V6 Petrol",
+          "description": "Indicative starting prices: used engine only £3,900; reconditioned engine only £4,400; rebuilt supply and fit £5,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "name": "M256 — 3.0L Six-Cylinder Petrol",
+          "description": "Indicative starting prices: used engine only £4,900; reconditioned engine only £5,400; rebuilt supply and fit £6,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "name": "M254 — 1.5–2.0L Turbo Petrol",
+          "description": "Indicative starting prices: used engine only £4,900; reconditioned engine only £5,400; rebuilt supply and fit £6,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "name": "M177 — 4.0L AMG V8 Petrol",
+          "description": "Indicative starting prices: used engine only £7,900; reconditioned engine only £8,400; rebuilt supply and fit £9,000. GBP. Final total and service scope confirmed by supplier."
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://enginefinders.co.uk/mercedes-benz-engines-dundee#models",
+      "name": "Mercedes-Benz model engine pages",
+      "numberOfItems": 6,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "WebPage",
+            "name": "Mercedes-Benz E-Class engines",
+            "url": "https://enginefinders.co.uk/mercedes-benz-e-class-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "WebPage",
+            "name": "Mercedes-Benz A-Class engines",
+            "url": "https://enginefinders.co.uk/mercedes-benz-a-class-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "WebPage",
+            "name": "Mercedes-Benz GLC engines",
+            "url": "https://enginefinders.co.uk/mercedes-benz-glc-class-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "WebPage",
+            "name": "Mercedes-Benz Sprinter engines",
+            "url": "https://enginefinders.co.uk/mercedes-benz-sprinter-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "WebPage",
+            "name": "Mercedes-Benz Vito engines",
+            "url": "https://enginefinders.co.uk/mercedes-benz-vito-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "WebPage",
+            "name": "Mercedes-Benz C-Class engines",
+            "url": "https://enginefinders.co.uk/mercedes-benz-c-class-engines"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://enginefinders.co.uk/mercedes-benz-engines-dundee#faq",
+      "name": "Frequently asked engine questions",
+      "hasPart": [
+        {
+          "@type": "Question",
+          "name": "Can an OM654 replace an OM651 Mercedes-Benz engine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Confirm the exact generation, engine revision, fuel, output, drivetrain, emissions equipment and ancillaries with the supplier and installer. Obtain written fitment confirmation before ordering."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are Sprinter and Vito engines interchangeable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Confirm the exact generation, engine revision, fuel, output, drivetrain, emissions equipment and ancillaries with the supplier and installer. Obtain written fitment confirmation before ordering."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a 48-volt Mercedes need a matching engine assembly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Confirm the exact generation, engine revision, fuel, output, drivetrain, emissions equipment and ancillaries with the supplier and installer. Obtain written fitment confirmation before ordering."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What details are needed for a Mercedes-Benz engine quote?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Confirm the exact generation, engine revision, fuel, output, drivetrain, emissions equipment and ancillaries with the supplier and installer. Obtain written fitment confirmation before ordering."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can my Mercedes-Benz engine be rebuilt instead?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Confirm the exact generation, engine revision, fuel, output, drivetrain, emissions equipment and ancillaries with the supplier and installer. Obtain written fitment confirmation before ordering."
+          }
+        }
+      ]
+    }
+  ]
+}

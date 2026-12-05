@@ -1,0 +1,250 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://enginefinders.co.uk/#organization",
+      "name": "Engine Finders",
+      "url": "https://enginefinders.co.uk/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://enginefinders.co.uk/#website",
+      "url": "https://enginefinders.co.uk/",
+      "name": "Engine Finders",
+      "publisher": {
+        "@id": "https://enginefinders.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://enginefinders.co.uk/jaguar-engines-oxford#webpage",
+      "url": "https://enginefinders.co.uk/jaguar-engines-oxford",
+      "name": "Jaguar Engines Oxford | Used & Rebuilt Options",
+      "headline": "Jaguar Engines for Sale in Oxford",
+      "description": "Jaguar engines in Oxford: selected used from £2,895, reconditioned from £3,395, rebuilt & fitted from £3,995. Compare quotes.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://enginefinders.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://enginefinders.co.uk/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://enginefinders.co.uk/jaguar-engines-oxford#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://enginefinders.co.uk/jaguar-engines-oxford#service"
+      },
+      "mentions": [
+        {
+          "@id": "https://enginefinders.co.uk/jaguar-engines-oxford#engine-pricing"
+        },
+        {
+          "@id": "https://enginefinders.co.uk/jaguar-engines-oxford#models"
+        }
+      ],
+      "hasPart": {
+        "@id": "https://enginefinders.co.uk/jaguar-engines-oxford#faq"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://enginefinders.co.uk/jaguar-engines-oxford#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://enginefinders.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Jaguar Engines",
+          "item": "https://enginefinders.co.uk/jaguar-engines"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Oxford",
+          "item": "https://enginefinders.co.uk/jaguar-engines-oxford"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://enginefinders.co.uk/jaguar-engines-oxford#service",
+      "name": "Jaguar engine quote comparison in Oxford",
+      "serviceType": "Independent engine supplier quote comparison",
+      "provider": {
+        "@id": "https://enginefinders.co.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Oxford, United Kingdom"
+      },
+      "description": "Compare used, reconditioned and rebuilt supply-and-fit engine options from independent UK suppliers. Suppliers confirm compatibility, availability, prices, service scope and warranty.",
+      "url": "https://enginefinders.co.uk/jaguar-engines-oxford"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://enginefinders.co.uk/jaguar-engines-oxford#engine-pricing",
+      "name": "Jaguar engine guide prices in Oxford",
+      "numberOfItems": 11,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "224DT — 2.2L Diesel",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "204DTD — 2.0L Ingenium Diesel",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "204DTA — 2.0L Twin-Turbo Diesel",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "204DTY — 2.0L Ingenium Diesel MHEV",
+          "description": "Indicative starting prices: used engine only £3,400; reconditioned engine only £3,900; rebuilt supply and fit £4,500. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "204DTH — 2.0L Ingenium Diesel",
+          "description": "Indicative starting prices: used engine only £2,900; reconditioned engine only £3,400; rebuilt supply and fit £4,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "306DT — 3.0L V6 Diesel",
+          "description": "Indicative starting prices: used engine only £3,395; reconditioned engine only £3,895; rebuilt supply and fit £4,495. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "204PT — 2.0L Turbo Petrol",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "PT204 — 2.0L Ingenium Petrol",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "PT153 — 1.5L Petrol / PHEV",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "306PS — 3.0L Supercharged V6 Petrol",
+          "description": "Indicative starting prices: used engine only £3,895; reconditioned engine only £4,395; rebuilt supply and fit £4,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "508PS — 5.0L Supercharged V8 Petrol",
+          "description": "Indicative starting prices: used engine only £5,895; reconditioned engine only £6,395; rebuilt supply and fit £6,995. GBP. Final total and service scope confirmed by supplier."
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://enginefinders.co.uk/jaguar-engines-oxford#models",
+      "name": "Jaguar model engine pages",
+      "numberOfItems": 6,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Jaguar XF engines"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Jaguar XE engines"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Jaguar E-PACE engines"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Jaguar XJ engines"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Jaguar F-TYPE engines"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "Jaguar F-PACE engines"
+        }
+      ]
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://enginefinders.co.uk/jaguar-engines-oxford#faq",
+      "name": "Frequently asked engine questions",
+      "hasPart": [
+        {
+          "@type": "Question",
+          "name": "Are Jaguar XE and XF 2.0-litre engines interchangeable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Confirm the exact generation, engine revision, fuel, output, drivetrain, emissions equipment and ancillaries with the supplier and installer. Obtain written fitment confirmation before ordering."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does an E-PACE use the same installation as an XE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Confirm the exact generation, engine revision, fuel, output, drivetrain, emissions equipment and ancillaries with the supplier and installer. Obtain written fitment confirmation before ordering."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a supercharged Jaguar V6 be replaced by any 3.0-litre engine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Confirm the exact generation, engine revision, fuel, output, drivetrain, emissions equipment and ancillaries with the supplier and installer. Obtain written fitment confirmation before ordering."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What details are needed for a Jaguar F-PACE quote?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Confirm the exact generation, engine revision, fuel, output, drivetrain, emissions equipment and ancillaries with the supplier and installer. Obtain written fitment confirmation before ordering."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can my existing Jaguar engine be rebuilt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Confirm the exact generation, engine revision, fuel, output, drivetrain, emissions equipment and ancillaries with the supplier and installer. Obtain written fitment confirmation before ordering."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://enginefinders.co.uk/#organization",
+      "name": "Engine Finders",
+      "url": "https://enginefinders.co.uk/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://enginefinders.co.uk/#website",
+      "url": "https://enginefinders.co.uk/",
+      "name": "Engine Finders",
+      "publisher": {
+        "@id": "https://enginefinders.co.uk/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://enginefinders.co.uk/land-rover-engines-stoke-on-trent#webpage",
+      "url": "https://enginefinders.co.uk/land-rover-engines-stoke-on-trent",
+      "name": "Land Rover Engines Stoke-on-Trent | Used & Reconditioned",
+      "headline": "Land Rover Engines for Sale in Stoke-on-Trent",
+      "description": "Land Rover engines in Stoke-on-Trent: selected used from £2,895, reconditioned from £3,395, rebuilt & fitted from £3,995. Compare quotes.",
+      "inLanguage": "en-GB",
+      "isPartOf": {
+        "@id": "https://enginefinders.co.uk/#website"
+      },
+      "publisher": {
+        "@id": "https://enginefinders.co.uk/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://enginefinders.co.uk/land-rover-engines-stoke-on-trent#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://enginefinders.co.uk/land-rover-engines-stoke-on-trent#service"
+      },
+      "mentions": [
+        {
+          "@id": "https://enginefinders.co.uk/land-rover-engines-stoke-on-trent#engine-pricing"
+        },
+        {
+          "@id": "https://enginefinders.co.uk/land-rover-engines-stoke-on-trent#models"
+        }
+      ],
+      "hasPart": {
+        "@id": "https://enginefinders.co.uk/land-rover-engines-stoke-on-trent#faq"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://enginefinders.co.uk/land-rover-engines-stoke-on-trent#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://enginefinders.co.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Land Rover Engines",
+          "item": "https://enginefinders.co.uk/land-rover-engines"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Stoke-on-Trent",
+          "item": "https://enginefinders.co.uk/land-rover-engines-stoke-on-trent"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://enginefinders.co.uk/land-rover-engines-stoke-on-trent#service",
+      "name": "Land Rover engine quote comparison in Stoke-on-Trent",
+      "serviceType": "Independent engine supplier quote comparison",
+      "provider": {
+        "@id": "https://enginefinders.co.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Stoke-on-Trent, United Kingdom"
+      },
+      "description": "Compare used, reconditioned and rebuilt supply-and-fit engine options from independent UK suppliers. Suppliers confirm compatibility, availability, prices, service scope and warranty.",
+      "url": "https://enginefinders.co.uk/land-rover-engines-stoke-on-trent"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://enginefinders.co.uk/land-rover-engines-stoke-on-trent#engine-pricing",
+      "name": "Land Rover engine guide prices in Stoke-on-Trent",
+      "numberOfItems": 14,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "224DT — 2.2L TD4 / SD4 Diesel",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "22DT — 2.2L Puma Diesel",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "204DTD — 2.0L Ingenium Diesel",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "204DTA — 2.0L Twin-Turbo Diesel",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "204DTY — 2.0L Ingenium Diesel MHEV",
+          "description": "Indicative starting prices: used engine only £3,400; reconditioned engine only £3,900; rebuilt supply and fit £4,500. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "306DT — 3.0L TDV6 / SDV6 Diesel",
+          "description": "Indicative starting prices: used engine only £3,395; reconditioned engine only £3,895; rebuilt supply and fit £4,495. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "DT306 — 3.0L Ingenium Diesel",
+          "description": "Indicative starting prices: used engine only £4,900; reconditioned engine only £5,400; rebuilt supply and fit £6,000. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "448DT — 4.4L SDV8 Diesel",
+          "description": "Indicative starting prices: used engine only £5,895; reconditioned engine only £6,395; rebuilt supply and fit £6,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "204PT — 2.0L Turbo Petrol",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "PT204 — 2.0L Ingenium Petrol",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "name": "PT153 — 1.5L Petrol / PHEV",
+          "description": "Indicative starting prices: used engine only £2,895; reconditioned engine only £3,395; rebuilt supply and fit £3,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "name": "PT306 — 3.0L Ingenium Petrol",
+          "description": "Indicative starting prices: used engine only £4,400; reconditioned engine only £4,900; rebuilt supply and fit £5,500. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "name": "306PS — 3.0L Supercharged Petrol",
+          "description": "Indicative starting prices: used engine only £3,895; reconditioned engine only £4,395; rebuilt supply and fit £4,995. GBP. Final total and service scope confirmed by supplier."
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "name": "508PS — 5.0L Supercharged V8 Petrol",
+          "description": "Indicative starting prices: used engine only £5,895; reconditioned engine only £6,395; rebuilt supply and fit £6,995. GBP. Final total and service scope confirmed by supplier."
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://enginefinders.co.uk/land-rover-engines-stoke-on-trent#models",
+      "name": "Land Rover model engine pages",
+      "numberOfItems": 6,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "WebPage",
+            "name": "Land Rover Discovery Sport engines",
+            "url": "https://enginefinders.co.uk/land-rover-discovery-sport-engine"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "WebPage",
+            "name": "Land Rover Discovery engines",
+            "url": "https://enginefinders.co.uk/land-rover-discovery-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "WebPage",
+            "name": "Land Rover Defender engines",
+            "url": "https://enginefinders.co.uk/land-rover-defender-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "WebPage",
+            "name": "Land Rover Range Rover engines",
+            "url": "https://enginefinders.co.uk/range-rover-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "WebPage",
+            "name": "Land Rover Range Rover Sport engines",
+            "url": "https://enginefinders.co.uk/range-rover-sport-engines"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "WebPage",
+            "name": "Land Rover Range Rover Evoque engines",
+            "url": "https://enginefinders.co.uk/range-rover-evoque-engines"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://enginefinders.co.uk/land-rover-engines-stoke-on-trent#faq",
+      "name": "Frequently asked engine questions",
+      "hasPart": [
+        {
+          "@type": "Question",
+          "name": "Can I Buy a Used Land Rover Engine for Delivery to Stoke-on-Trent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can request a quote for a used Land Rover engine with delivery to Stoke-on-Trent. Availability, delivery and cost depend on the exact engine and full postcode. Confirm the donor history, condition, included components, VAT, delivery arrangements and supplier warranty before ordering."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I Get a Reconditioned Land Rover Engine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can ask suppliers for a reconditioned Land Rover engine quote. Request a written description of the inspection, repairs, replacement parts and testing. The term alone does not define how much work has been carried out, so compare the actual specification with a used or rebuilt option."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Someone Rebuild My Existing Land Rover Engine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some independent specialists may offer own-engine rebuilding, subject to the engine and damage assessment. State that this is the service you need, and ask where the work is carried out, whether removal and inspection are included, and how strip-down findings are authorised and charged."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Rebuilt Price a Guaranteed Land Rover Engine Price?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The pricing table above gives indicative starting guides for selected engine applications and service routes. Used and reconditioned prices are engine-only; rebuilt supply and fit includes installation within the agreed baseline scope. Confirm the exact vehicle, included components, VAT, transport, damage-related extras and final quotation directly with the supplier."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can My Own Garage Fit the Engine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask the supplier whether its terms allow installation by your chosen garage and whether any warranty conditions apply. Give the garage the full engine specification and component list before ordering. Confirm labour, fluids, coding, diagnostics and responsibility for any additional work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What Details Do I Need Before Requesting a Quote?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your registration and delivery postcode are a useful starting point. Add the model year, fuel type, engine code or identification photograph if available, and explain the diagnosis. If the engine has been changed previously, tell the supplier so the fitted unit can be identified separately from the vehicle's original specification."
+          }
+        }
+      ]
+    }
+  ]
+}
