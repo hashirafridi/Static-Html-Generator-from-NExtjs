@@ -74,7 +74,7 @@ export default function CityRebuildWorks({ section }) {
 
             <div className="city-s4__engine">
               <Image
-                src="/engine-3.webp"
+                src="/engine-images/bmw-n55b30-petrol-engine.webp"
                 alt=""
                 width={320}
                 height={220}

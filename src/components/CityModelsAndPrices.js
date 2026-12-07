@@ -71,43 +71,74 @@ export default function CityModelsAndPrices({ modelsSection, pricesSection }) {
             </header>
 
             <div className="city-models__grid">
-              {modelsSection.cards.map((card) => (
-                <article key={card.title} className="model-card">
-                  <div className="model-card__media">
-                    <Image
-                      src="/bmw-2-series-f44-g42-u06.webp"
-                      alt={card.title}
-                      width={320}
-                      height={170}
-                      sizes="(max-width: 640px) 46vw, (max-width: 980px) 45vw, 30vw"
-                      className="model-card__img"
-                    />
-                  </div>
+              {modelsSection.cards.map((card) => {
+                const displayTitle = String(card.title || "")
+                  .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+                  .trim();
+                const href = card.href || null;
 
-                  <div className="model-card__footer">
-                    <h3 className="model-card__title">{card.title}</h3>
-                  </div>
-
-                  {card.paragraphs.length > 0 && (
-                    <details className="model-card__details">
-                      <summary
-                        className="model-card__info-btn"
-                        aria-label={`More details about ${card.title}`}
-                        title="Model engine details"
+                return (
+                  <article key={card.title} className="model-card">
+                    {href ? (
+                      <a
+                        href={href}
+                        className="model-card__link"
+                        target="_blank"
+                        rel="noopener noreferrer"
                       >
-                        <span aria-hidden="true">i</span>
-                      </summary>
-                      <div className="model-card__body">
-                        {card.paragraphs.map((p, i) => (
-                          <p key={i}>
-                            <RichText text={p} />
-                          </p>
-                        ))}
-                      </div>
-                    </details>
-                  )}
-                </article>
-              ))}
+                        <div className="model-card__media">
+                          <Image
+                            src={card.image || "/models-images/bmw-3-series.webp"}
+                            alt={displayTitle}
+                            width={320}
+                            height={170}
+                            sizes="(max-width: 640px) 46vw, (max-width: 980px) 45vw, 30vw"
+                            className="model-card__img"
+                          />
+                        </div>
+                        <div className="model-card__footer">
+                          <h3 className="model-card__title">{displayTitle}</h3>
+                        </div>
+                      </a>
+                    ) : (
+                      <>
+                        <div className="model-card__media">
+                          <Image
+                            src={card.image || "/models-images/bmw-3-series.webp"}
+                            alt={displayTitle}
+                            width={320}
+                            height={170}
+                            sizes="(max-width: 640px) 46vw, (max-width: 980px) 45vw, 30vw"
+                            className="model-card__img"
+                          />
+                        </div>
+                        <div className="model-card__footer">
+                          <h3 className="model-card__title">{displayTitle}</h3>
+                        </div>
+                      </>
+                    )}
+
+                    {card.paragraphs.length > 0 && (
+                      <details className="model-card__details">
+                        <summary
+                          className="model-card__info-btn"
+                          aria-label={`More details about ${displayTitle}`}
+                          title="Model engine details"
+                        >
+                          <span aria-hidden="true">i</span>
+                        </summary>
+                        <div className="model-card__body">
+                          {card.paragraphs.map((p, i) => (
+                            <p key={i}>
+                              <RichText text={p} />
+                            </p>
+                          ))}
+                        </div>
+                      </details>
+                    )}
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>

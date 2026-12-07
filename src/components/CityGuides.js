@@ -18,7 +18,7 @@ function RichText({ text }) {
   });
 }
 
-export default function CityGuides({ section }) {
+export default function CityGuides({ section, cityImage }) {
   if (!section) return null;
 
   const {
@@ -28,6 +28,7 @@ export default function CityGuides({ section }) {
     cards = [],
     note,
   } = section;
+  const headerImage = cityImage || "/SLS-AMG.webp";
 
   if (!cards.length && !intro) return null;
 
@@ -69,7 +70,7 @@ export default function CityGuides({ section }) {
 
           <div className="city-s10__photo" aria-hidden="true">
             <Image
-              src="/SLS-AMG.webp"
+              src={headerImage}
               alt=""
               fill
               sizes="(max-width: 900px) 45vw, 420px"

@@ -1,5 +1,11 @@
 import fs from "fs";
 import path from "path";
+import { cityHeaderImage } from "./cityImage";
+import {
+  resolveGuideCardImage,
+  resolveModelImage,
+} from "./modelImage";
+import { resolveModelHref } from "./modelHref";
 
 /** Internal content folder — not part of the public URL */
 export const CONTENT_DIR = "New folder";
@@ -109,7 +115,7 @@ function parseHeroModels(heroBlock) {
 }
 
 /** Parse Section 2A: Models section (first H2 before Prices) */
-function parseModelsSection(section) {
+function parseModelsSection(section, brand) {
   if (!section) return null;
 
   const parts = section.body.split(/^###\s+/m);
@@ -123,6 +129,8 @@ function parseModelsSection(section) {
     return {
       title,
       paragraphs,
+      image: resolveModelImage(brand, title),
+      href: resolveModelHref(brand, title),
     };
   });
 
@@ -1385,13 +1393,11 @@ function splitGuidesHeading(heading) {
 const DEFAULT_GUIDES_NOTE =
   "A guide is background information. The vehicle diagnosis and proposed replacement still require individual confirmation.";
 
-const GUIDE_CARD_IMAGE = "/bmw-2-series-f44-g42-u06.webp";
-
 /**
  * S10 — Buying / engine guides: intro, guide link cards, disclaimer note.
  * Keeps every MD link; never drops guide titles or the footer note when present.
  */
-function parseGuidesSection(section) {
+function parseGuidesSection(section, { brand, modelImages = [] } = {}) {
   if (!section) return null;
 
   const cleaned = stripHtmlComments(section.body);
@@ -1405,7 +1411,7 @@ function parseGuidesSection(section) {
   ];
 
   const cards = linkMatches
-    .map((m) => {
+    .map((m, i) => {
       const title = m[1].trim();
       const href = m[2].trim();
       // Skip about-us / pure service CTAs that belong in S9
@@ -1418,7 +1424,7 @@ function parseGuidesSection(section) {
         title,
         href,
         blurb: trailing.length > 25 ? trailing : "",
-        image: GUIDE_CARD_IMAGE,
+        image: resolveGuideCardImage(brand, i, modelImages),
         ctaLabel: "Read the Guide",
       };
     })
@@ -1865,7 +1871,8 @@ export function parseCityMd(relativePath) {
         /model|vehicle|finding the correct/i.test(s.heading)
     ) || sections[0];
 
-  const modelsSection = parseModelsSection(modelsRaw);
+  const brandFromSlug = slugBrandFromPath(relativePath);
+  const modelsSection = parseModelsSection(modelsRaw, brandFromSlug);
   const pricesSection = parsePricesSection(pricesRaw);
 
   const conditionRaw = sections.find(
@@ -2039,7 +2046,12 @@ export function parseCityMd(relativePath) {
         s.heading
       )
   );
-  const guidesSection = parseGuidesSection(guidesRaw);
+  const guidesSection = parseGuidesSection(guidesRaw, {
+    brand: brandFromSlug,
+    modelImages: (modelsSection?.cards || [])
+      .map((c) => c.image)
+      .filter(Boolean),
+  });
 
   const requestQuoteRaw =
     sections.find(
@@ -2069,7 +2081,6 @@ export function parseCityMd(relativePath) {
       s !== guidesRaw &&
       /start (?:your|the) .{0,40}enquir/i.test(s.heading)
   );
-  const brandFromSlug = slugBrandFromPath(relativePath);
   const requestQuoteSection = parseRequestQuoteSection(
     requestQuoteRaw,
     requestIntroRaw,
@@ -2110,6 +2121,7 @@ export function parseCityMd(relativePath) {
     h1,
     titleBeforeCity,
     city,
+    cityImage: cityHeaderImage(city),
     subtitle,
     services,
     models,
@@ -2148,6 +2160,8 @@ export function parseCityBySlug(slug) {
   }
   return parseCityMd(cityMdRelativePath(slug));
 }
+
+export { cityHeaderImage } from "./cityImage";
 
 /** Next.js Metadata object from parsed MD editorial block */
 export function cityPageMetadata(data) {

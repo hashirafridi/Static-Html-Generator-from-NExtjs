@@ -47,11 +47,20 @@ export default async function CityPage({ params }) {
       <CityRebuildWorks section={data.rebuildSection} />
       <CityCostGuide section={data.costSection} />
       <CityCompatibility section={data.compatibilitySection} />
-      <CityDeliveryFitting section={data.deliverySection} />
+      <CityDeliveryFitting
+        section={data.deliverySection}
+        cityImage={data.cityImage}
+      />
       <CityBeforeReplace section={data.beforeReplaceSection} />
-      <CityCompareQuotes section={data.compareQuotesSection} />
-      <CityGuides section={data.guidesSection} />
-      <CityRequestQuote section={data.requestQuoteSection} />
+      <CityCompareQuotes
+        section={data.compareQuotesSection}
+        cityImage={data.cityImage}
+      />
+      <CityGuides section={data.guidesSection} cityImage={data.cityImage} />
+      <CityRequestQuote
+        section={data.requestQuoteSection}
+        cityImage={data.cityImage}
+      />
       <CityFaq section={data.faqSection} />
     </main>
   );

@@ -60,7 +60,7 @@ const ICONS = {
   ),
 };
 
-export default function CityRequestQuote({ section }) {
+export default function CityRequestQuote({ section, cityImage }) {
   if (!section) return null;
 
   const {
@@ -73,6 +73,7 @@ export default function CityRequestQuote({ section }) {
     models = [],
     engineOptions = [],
   } = section;
+  const headerImage = cityImage || "/SLS-AMG.webp";
 
   const postcodePlaceholder = city
     ? `${city} Postcode (e.g. B1 1AA)`
@@ -87,7 +88,7 @@ export default function CityRequestQuote({ section }) {
       <div className="city-s11__inner">
         <div className="city-s11__photo" aria-hidden="true">
           <Image
-            src="/SLS-AMG.webp"
+            src={headerImage}
             alt=""
             fill
             sizes="(max-width: 900px) 40vw, 360px"

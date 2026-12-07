@@ -83,7 +83,7 @@ export default function CityBeforeReplace({ section }) {
 
             <div className="city-s8__photo" aria-hidden="true">
               <Image
-                src="/engine-3.webp"
+                src="/engine-images/bmw-n20d20-petrol-engine.webp"
                 alt=""
                 fill
                 sizes="(max-width: 900px) 40vw, 360px"

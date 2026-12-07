@@ -221,6 +221,7 @@ function MobilePricingTabs({ services }) {
 
 export default function CityHero({ data }) {
   const { titleBeforeCity, city, subtitle, services, models } = data;
+  const cityImage = data.cityImage || "/SLS-AMG.webp";
 
   return (
     <section className="city-hero" aria-label="City page hero">
@@ -228,14 +229,17 @@ export default function CityHero({ data }) {
       {/* ——— Desktop ——— */}
       <div className="city-hero__desktop">
         <div className="city-hero__backdrop" aria-hidden="true">
-          <Image
-            src="/SLS-AMG.webp"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="city-hero__bg-img"
-          />
+          <div className="city-hero__bg-photo">
+            <Image
+              src={cityImage}
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 900px) 100vw, 860px"
+              quality={100}
+              className="city-hero__bg-img"
+            />
+          </div>
           <div className="city-hero__bg-fade" />
         </div>
 
@@ -291,10 +295,11 @@ export default function CityHero({ data }) {
       <div className="city-hero__mobile">
         <div className="city-hero__mobile-banner">
           <Image
-            src="/SLS-AMG.webp"
+            src={cityImage}
             alt=""
             fill
             sizes="100vw"
+            quality={100}
             className="city-hero__mobile-banner-img"
             priority
           />

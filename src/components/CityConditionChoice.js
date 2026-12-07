@@ -100,7 +100,7 @@ export default function CityConditionChoice({ section }) {
 
           <div className="city-s3__engine">
             <Image
-              src="/engine-3.webp"
+              src="/engine-images/bmw-b48b20a-petrol-engine.webp"
               alt=""
               width={520}
               height={360}

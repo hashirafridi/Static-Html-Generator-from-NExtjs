@@ -46,8 +46,9 @@ const ICONS = {
   ),
 };
 
-export default function CityCompareQuotes({ section }) {
+export default function CityCompareQuotes({ section, cityImage }) {
   if (!section) return null;
+  const headerImage = cityImage || "/SLS-AMG.webp";
 
   const {
     headingLead,
@@ -103,7 +104,7 @@ export default function CityCompareQuotes({ section }) {
 
           <div className="city-s9__photo" aria-hidden="true">
             <Image
-              src="/SLS-AMG.webp"
+              src={headerImage}
               alt=""
               fill
               sizes="(max-width: 900px) 42vw, 380px"

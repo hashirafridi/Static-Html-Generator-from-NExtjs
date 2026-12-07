@@ -109,7 +109,7 @@ function DeliveryCard({ card }) {
   );
 }
 
-export default function CityDeliveryFitting({ section }) {
+export default function CityDeliveryFitting({ section, cityImage }) {
   if (!section) return null;
 
   const {
@@ -122,6 +122,7 @@ export default function CityDeliveryFitting({ section }) {
     city,
     cta,
   } = section;
+  const headerImage = cityImage || "/timing-setup.webp";
 
   const hasCards =
     Boolean(deliveryCard?.items?.length) || Boolean(fitCard?.items?.length);
@@ -140,11 +141,11 @@ export default function CityDeliveryFitting({ section }) {
           <span className="city-s7__hero-edge" />
           <div className="city-s7__photo">
             <Image
-              src="/timing-setup.webp"
+              src={headerImage}
               alt=""
               fill
-              sizes="(max-width: 900px) 100vw, 1200px"
-              quality={95}
+              sizes="(max-width: 900px) 55vw, 780px"
+              quality={100}
               className="city-s7__photo-img"
               priority={false}
             />

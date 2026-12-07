@@ -18,6 +18,7 @@
   --ef-white: #ffffff;
   --ef-shadow: 0 8px 22px rgba(30, 55, 127, 0.08);
   --ef-content-max: 1280px;
+  --ef-copy-bump: 2px;
   --font-display: var(--font-outfit), "Segoe UI", sans-serif;
   --font-body: var(--font-source-sans), "Segoe UI", sans-serif;
 }
@@ -103,31 +104,46 @@ img {
   inset: 0 0 110px 0;
   z-index: 0;
   pointer-events: none;
+  overflow: hidden;
+}
+
+/* City assets are ~844px — keep photo on the right so it isn’t upscaled full-bleed */
+.city-hero__bg-photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 38%;
+  overflow: hidden;
+}
+
+.city-hero__bg-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 32%;
+  z-index: 1;
+  background: linear-gradient(90deg, #edf2f8 0%, rgba(237, 242, 248, 0.55) 45%, transparent 100%);
+  pointer-events: none;
 }
 
 .city-hero__bg-img {
   object-fit: cover;
-  object-position: 78% 42%;
+  object-position: center center;
+  transform: none;
+  filter: none;
 }
 
 .city-hero__bg-fade {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(237, 242, 248, 0.04) 0%,
-      rgba(237, 242, 248, 0.15) 56%,
-      rgba(237, 242, 248, 0.92) 86%,
-      #edf2f8 100%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.92) 0%,
-      rgba(255, 255, 255, 0.65) 32%,
-      rgba(255, 255, 255, 0.05) 56%,
-      transparent 100%
-    );
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 68%,
+    rgba(237, 242, 248, 0.28) 86%,
+    rgba(237, 242, 248, 0.82) 100%
+  );
 }
 
 .city-hero__inner {
@@ -625,15 +641,15 @@ img {
     background:
       linear-gradient(
         90deg,
-        rgba(255, 255, 255, 0.94) 0%,
-        rgba(255, 255, 255, 0.88) 42%,
-        rgba(255, 255, 255, 0.35) 68%,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(255, 255, 255, 0.55) 38%,
+        rgba(255, 255, 255, 0.18) 66%,
         transparent 100%
       ),
       linear-gradient(
         180deg,
-        transparent 55%,
-        rgba(15, 23, 42, 0.28) 100%
+        transparent 60%,
+        rgba(15, 23, 42, 0.16) 100%
       );
   }
 
@@ -887,6 +903,21 @@ img {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+}
+
+.model-card__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.model-card__link:hover {
+  opacity: 0.92;
+}
+
+.model-card__link:hover .model-card__title {
+  color: #1a6fe8;
 }
 
 .model-card__media {
@@ -2666,10 +2697,15 @@ img {
 }
 
 .city-s7__photo {
+  /* Right panel only — city assets are ~844px; avoid full-hero upscale blur */
   position: absolute;
-  inset: 0;
-  clip-path: polygon(78% 0, 100% 0, 100% 100%, 58% 100%);
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 55%;
+  clip-path: polygon(51% 0, 100% 0, 100% 100%, 7% 100%);
   overflow: hidden;
+  background: #e8eef5;
 }
 
 .city-s7__photo::after {
@@ -2678,8 +2714,8 @@ img {
   inset: 0;
   background: linear-gradient(
     105deg,
-    rgba(15, 36, 71, 0.08) 0%,
-    transparent 35%
+    rgba(15, 36, 71, 0.06) 0%,
+    transparent 40%
   );
   pointer-events: none;
   z-index: 1;
@@ -2687,13 +2723,13 @@ img {
 
 .city-s7__photo-img {
   object-fit: cover;
-  object-position: 70% 40%;
+  object-position: center center;
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
-  transform: scale(1.04);
-  transform-origin: 70% 40%;
+  transform: none;
   filter: none;
+  image-rendering: auto;
 }
 
 .city-s7__hero-copy {
@@ -2946,7 +2982,8 @@ img {
   }
 
   .city-s7__photo {
-    clip-path: polygon(78% 0, 100% 0, 100% 100%, 58% 100%);
+    left: 48%;
+    clip-path: polygon(48% 0, 100% 0, 100% 100%, 5% 100%);
   }
 
   .city-s7__hero-copy {
@@ -3804,8 +3841,8 @@ img {
 }
 
 .guide-card__img {
-  object-fit: cover;
-  object-position: center 55%;
+  object-fit: contain;
+  object-position: center center;
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
@@ -4735,6 +4772,138 @@ img {
   .city-s12__inner {
     padding-left: 0.75rem;
     padding-right: 0.75rem;
+  }
+}
+
+/* Paragraph / description size bump only (+2px desktop, +1px mobile) */
+.city-hero__subtitle {
+  font-size: calc(1rem + var(--ef-copy-bump));
+}
+
+.city-models__intro p {
+  font-size: calc(0.88rem + var(--ef-copy-bump));
+}
+
+.model-card__body p {
+  font-size: calc(0.8rem + var(--ef-copy-bump));
+}
+
+.city-prices__intro,
+.city-s3__notes,
+.city-s3__notes p {
+  font-size: calc(0.86rem + var(--ef-copy-bump));
+}
+
+.city-s3__lede,
+.city-s4__lede,
+.city-s5__lede,
+.city-s6__lede,
+.city-s7__lede,
+.city-s8__lede,
+.city-s9__lede,
+.faq-item__answer p {
+  font-size: calc(0.92rem + var(--ef-copy-bump));
+}
+
+.city-s10__lede {
+  font-size: calc(0.95rem + var(--ef-copy-bump));
+}
+
+.city-s11__lede {
+  font-size: calc(0.94rem + var(--ef-copy-bump));
+}
+
+.condition-card__body p,
+.rebuild-card__body p,
+.cost-info__text,
+.guide-card__blurb {
+  font-size: calc(0.82rem + var(--ef-copy-bump));
+}
+
+.compat-card__text,
+.delivery-card__text {
+  font-size: calc(0.88rem + var(--ef-copy-bump));
+}
+
+.before-card__text,
+.quote-step__text {
+  font-size: calc(0.84rem + var(--ef-copy-bump));
+}
+
+.city-s10__note {
+  font-size: calc(0.85rem + var(--ef-copy-bump));
+}
+
+.city-s5__footer-note p,
+.city-s7__tip p {
+  font-size: calc(0.84rem + var(--ef-copy-bump));
+}
+
+.city-prices__footnote {
+  font-size: calc(0.76rem + var(--ef-copy-bump));
+}
+
+@media (max-width: 900px) {
+  :root {
+    --ef-copy-bump: 1px;
+  }
+
+  .city-hero__mobile-header .city-hero__subtitle {
+    font-size: calc(15px + var(--ef-copy-bump));
+  }
+
+  .city-models__intro p {
+    font-size: calc(0.82rem + var(--ef-copy-bump));
+  }
+
+  .model-card__body p,
+  .condition-card__body p,
+  .rebuild-card__body p,
+  .cost-info__text,
+  .guide-card__blurb {
+    font-size: calc(0.82rem + var(--ef-copy-bump));
+  }
+
+  .city-s3__lede,
+  .city-s4__lede,
+  .city-s5__lede,
+  .city-s6__lede,
+  .city-s7__lede,
+  .city-s8__lede,
+  .city-s9__lede,
+  .city-s10__lede,
+  .city-s11__lede {
+    font-size: calc(0.88rem + var(--ef-copy-bump));
+  }
+
+  .before-card__text,
+  .quote-step__text {
+    font-size: calc(0.84rem + var(--ef-copy-bump));
+  }
+
+  .compat-card__text,
+  .delivery-card__text,
+  .faq-item__answer p {
+    font-size: calc(0.88rem + var(--ef-copy-bump));
+  }
+
+  .city-s10__note {
+    font-size: calc(0.85rem + var(--ef-copy-bump));
+  }
+
+  .city-s3__notes,
+  .city-s3__notes p,
+  .city-prices__intro,
+  .city-s7__tip p {
+    font-size: calc(0.86rem + var(--ef-copy-bump));
+  }
+
+  .city-s5__footer-note p {
+    font-size: calc(0.84rem + var(--ef-copy-bump));
+  }
+
+  .city-prices__footnote {
+    font-size: calc(0.76rem + var(--ef-copy-bump));
   }
 }
 
