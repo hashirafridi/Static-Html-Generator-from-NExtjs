@@ -144,7 +144,7 @@ export default function CityDeliveryFitting({ section, cityImage }) {
               src={headerImage}
               alt=""
               fill
-              sizes="(max-width: 900px) 55vw, 780px"
+              sizes="(max-width: 900px) 60vw, 860px"
               quality={100}
               className="city-s7__photo-img"
               priority={false}

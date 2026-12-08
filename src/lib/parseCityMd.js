@@ -43,47 +43,16 @@ function stripHtmlComments(text) {
   return text.replace(/<!--[\s\S]*?-->/g, "").trim();
 }
 
-/**
- * Split a markdown paragraph into plain text and link segments
- * so we never lose any copy or links from the MD files.
- */
-export function parseInlineMarkdown(text) {
-  const segments = [];
-  const regex = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
-  let lastIndex = 0;
-  let match;
-
-  while ((match = regex.exec(text)) !== null) {
-    if (match.index > lastIndex) {
-      segments.push({
-        type: "text",
-        value: text.slice(lastIndex, match.index),
-      });
-    }
-    if (match[1] && match[2]) {
-      segments.push({
-        type: "link",
-        label: match[1].trim(),
-        href: match[2].trim(),
-      });
-    } else if (match[3]) {
-      segments.push({
-        type: "strong",
-        value: match[3],
-      });
-    }
-    lastIndex = regex.lastIndex;
-  }
-
-  if (lastIndex < text.length) {
-    segments.push({
-      type: "text",
-      value: text.slice(lastIndex),
-    });
-  }
-
-  return segments;
+/** Remove empty HTML anchors (e.g. <a id="engine-quote"></a>) so they never leak into UI copy. */
+function stripEmptyHtmlAnchors(text) {
+  return String(text || "")
+    .replace(/<a\b[^>]*>\s*<\/a>/gi, "")
+    .replace(/^\s*<a\b[^>]*\/\s*>\s*$/gim, "")
+    .trim();
 }
+
+export { parseInlineMarkdown } from "./inlineMarkdown";
+
 
 /** Split markdown text block into non-empty paragraphs */
 function splitParagraphs(block) {
@@ -134,8 +103,15 @@ function parseModelsSection(section, brand) {
     };
   });
 
+  const { lead, accent } = withAccentFallback(
+    section.heading,
+    splitHeadingAccent(section.heading)
+  );
+
   return {
     heading: section.heading,
+    headingLead: lead,
+    headingAccent: accent,
     intro,
     cards,
   };
@@ -170,8 +146,15 @@ function parsePricesSection(section) {
     }
   }
 
+  const { lead, accent } = withAccentFallback(
+    section.heading,
+    splitHeadingAccent(section.heading)
+  );
+
   return {
     heading: section.heading,
+    headingLead: lead,
+    headingAccent: accent,
     intro,
     headers,
     rows,
@@ -207,21 +190,75 @@ function extractFirstLink(paragraphs) {
 }
 
 function splitHeadingAccent(heading) {
-  const colon = heading.indexOf(":");
-  if (colon !== -1 && colon < heading.length - 1) {
+  const text = String(heading || "").trim();
+  if (!text) return { lead: "", accent: "" };
+
+  const colon = text.indexOf(":");
+  if (colon !== -1 && colon < text.length - 1) {
     return {
-      lead: heading.slice(0, colon + 1).trim(),
-      accent: heading.slice(colon + 1).trim(),
+      lead: text.slice(0, colon + 1).trim(),
+      accent: text.slice(colon + 1).trim(),
     };
   }
-  const q = heading.search(/\b(which|what|how)\b/i);
+  const q = text.search(/\b(which|what|how)\b/i);
   if (q > 0) {
     return {
-      lead: heading.slice(0, q).trim(),
-      accent: heading.slice(q).trim(),
+      lead: text.slice(0, q).trim(),
+      accent: text.slice(q).trim(),
     };
   }
-  return { lead: heading, accent: "" };
+  return { lead: text, accent: "" };
+}
+
+/**
+ * Always produce a blue accent when no specific pattern matched:
+ * prefer trailing "in City…", otherwise the last two words.
+ */
+function fallbackHeadingAccent(heading) {
+  const text = String(heading || "").trim();
+  if (!text) return { lead: "", accent: "" };
+
+  const inCity = text.match(/^(.*?)\s+(in\s+.+)$/i);
+  if (inCity && inCity[1].trim().split(/\s+/).length >= 2) {
+    return { lead: inCity[1].trim(), accent: inCity[2].trim() };
+  }
+
+  const words = text.split(/\s+/).filter(Boolean);
+  if (words.length >= 3) {
+    return {
+      lead: words.slice(0, -2).join(" "),
+      accent: words.slice(-2).join(" "),
+    };
+  }
+  if (words.length === 2) {
+    return { lead: words[0], accent: words[1] };
+  }
+  return { lead: text, accent: "" };
+}
+
+function withAccentFallback(heading, preferred) {
+  if (preferred?.accent) return preferred;
+  return fallbackHeadingAccent(heading);
+}
+
+/**
+ * S3 choice heading — blue second line is "Which Should You Choose?"
+ * when the MD title is a short used/reconditioned/rebuilt line.
+ */
+function splitConditionHeading(heading) {
+  const existing = splitHeadingAccent(heading);
+  if (existing.accent) return existing;
+
+  if (
+    /used|reconditioned|rebuilt|remanufactured/i.test(heading) &&
+    !/\?/.test(heading)
+  ) {
+    return {
+      lead: `${heading.replace(/:?\s*$/, "").trim()}:`,
+      accent: "Which Should You Choose?",
+    };
+  }
+  return fallbackHeadingAccent(heading);
 }
 
 /** Parse markdown pipe table into headers + row cell arrays */
@@ -364,7 +401,7 @@ function parseConditionSection(section) {
 
   const extraBlocks = [...beforeExtras, ...afterExtras];
 
-  const { lead, accent } = splitHeadingAccent(section.heading);
+  const { lead, accent } = splitConditionHeading(section.heading);
 
   return {
     heading: section.heading,
@@ -430,11 +467,19 @@ function rebuildCardTitleFromParagraph(text, index) {
 }
 
 function splitRebuildHeading(heading) {
+  // "BMW Engine Rebuilding and Engine Works" → blue "and Engine Works" on next line
+  const engineWorks = heading.match(/^(.*?)\s+(and\s+Engine\s+Works)\s*$/i);
+  if (engineWorks && engineWorks[1].trim()) {
+    return {
+      lead: engineWorks[1].trim(),
+      accent: engineWorks[2].trim(),
+    };
+  }
   const m = heading.match(/^(.*?)(\band\s+.+)$/i);
   if (m && m[1].trim()) {
     return { lead: m[1].trim(), accent: m[2].trim() };
   }
-  return splitHeadingAccent(heading);
+  return withAccentFallback(heading, splitHeadingAccent(heading));
 }
 
 function cardsFromRebuildParagraphs(paragraphs) {
@@ -533,7 +578,14 @@ function costRowIcon(label) {
 }
 
 function splitCostHeading(heading) {
-  const m = heading.match(/^(.*?)(\bcost\??\s*)$/i);
+  // "How much does a BMW replacement engine cost in Aberdeen?"
+  // "BMW Engine Replacement Costs in Middlesbrough"
+  // → blue trailing "in City…" after cost/costs
+  const inPlace = heading.match(/^(.*?\bcosts?)\s+(in\s+.+)$/i);
+  if (inPlace && inPlace[1].trim()) {
+    return { lead: inPlace[1].trim(), accent: inPlace[2].trim() };
+  }
+  const m = heading.match(/^(.*?)(\bcosts?\??\s*)$/i);
   if (m && m[1].trim()) {
     return { lead: m[1].trim(), accent: m[2].trim() };
   }
@@ -547,10 +599,19 @@ function splitCostHeading(heading) {
   if (repairCost && repairCost[1].trim()) {
     return { lead: repairCost[1].trim(), accent: repairCost[2].trim() };
   }
-  return splitHeadingAccent(heading);
+  return withAccentFallback(heading, splitHeadingAccent(heading));
 }
 
 function splitCompatHeading(heading) {
+  // "Engine identification and compatibility checks"
+  // → last two words blue
+  const compatChecks = heading.match(/^(.*?)\s+(compatibility\s+checks)\s*$/i);
+  if (compatChecks && compatChecks[1].trim()) {
+    return {
+      lead: compatChecks[1].trim(),
+      accent: compatChecks[2].trim(),
+    };
+  }
   const andCompat = heading.match(
     /^(.*?)(\band\s+(?:confirming\s+)?compatibility)\s*$/i
   );
@@ -564,7 +625,7 @@ function splitCompatHeading(heading) {
   if (correct) {
     return { lead: correct[1].trim(), accent: correct[2].trim() };
   }
-  return splitHeadingAccent(heading);
+  return withAccentFallback(heading, splitHeadingAccent(heading));
 }
 
 function isProvideCardHeading(title) {
@@ -940,17 +1001,20 @@ function parseCompatibilitySection(section) {
 
 function splitDeliveryHeading(heading, city = "") {
   if (city) {
-    const re = new RegExp(`^(.*\\bin\\s+)${city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`, "i");
+    const re = new RegExp(
+      `^(.*?)\\s+(in\\s+${city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})\\s*$`,
+      "i"
+    );
     const m = heading.match(re);
     if (m) {
-      return { lead: m[1].trimEnd(), accent: city };
+      return { lead: m[1].trim(), accent: m[2].trim() };
     }
   }
-  const inCity = heading.match(/^(.*\bin\s+)(.+)$/i);
+  const inCity = heading.match(/^(.*?)\s+(in\s+.+)$/i);
   if (inCity) {
-    return { lead: inCity[1].trimEnd(), accent: inCity[2].trim() };
+    return { lead: inCity[1].trim(), accent: inCity[2].trim() };
   }
-  return { lead: heading, accent: "" };
+  return withAccentFallback(heading, { lead: heading, accent: "" });
 }
 
 function isDeliveryCardHeading(title) {
@@ -1246,7 +1310,7 @@ function splitBeforeReplaceHeading(heading) {
   if (before) {
     return { lead: before[1].trim(), accent: before[2].trim() };
   }
-  return splitHeadingAccent(heading);
+  return withAccentFallback(heading, splitHeadingAccent(heading));
 }
 
 function beforeCardTitle(text, index) {
@@ -1403,7 +1467,7 @@ function splitCompareQuotesHeading(heading) {
   if (match) {
     return { lead: match[1].trim(), accent: match[2].trim() };
   }
-  return { lead: heading, accent: "" };
+  return withAccentFallback(heading, { lead: heading, accent: "" });
 }
 
 const DEFAULT_COMPARE_STEPS = [
@@ -1503,7 +1567,7 @@ function splitGuidesHeading(heading) {
   if (buying) {
     return { lead: buying[1].trim(), accent: buying[2].trim() };
   }
-  return { lead: heading, accent: "" };
+  return withAccentFallback(heading, { lead: heading, accent: "" });
 }
 
 const DEFAULT_GUIDES_NOTE =
@@ -1633,7 +1697,7 @@ function splitRequestQuoteHeading(heading) {
   if (how) {
     return { lead: how[1], accent: how[2].trim() };
   }
-  return { lead: heading, accent: "" };
+  return withAccentFallback(heading, { lead: heading, accent: "" });
 }
 
 function requestStepIcon(title, index) {
@@ -1647,6 +1711,15 @@ function requestStepIcon(title, index) {
   return ["car", "wrench", "clipboard", "handshake"][index % 4];
 }
 
+function sanitizeRequestStepText(text) {
+  return stripEmptyHtmlAnchors(text)
+    .replace(/\n+/g, " ")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/^\*\*\s*/, "")
+    .replace(/\s*\*\*$/, "")
+    .trim();
+}
+
 /**
  * S11 — Request quote: intro + 4 steps + form meta (brand/city/models).
  * Supports ### steps, **1. Title.** body, and 1. **Title.** body.
@@ -1655,7 +1728,7 @@ function parseRequestQuoteSection(section, introSection, meta = {}) {
   if (!section && !introSection) return null;
 
   const heading = section?.heading || introSection?.heading || "";
-  const cleaned = stripHtmlComments(section?.body || "");
+  const cleaned = stripEmptyHtmlAnchors(stripHtmlComments(section?.body || ""));
   const steps = [];
 
   // Shape A: ### 1. Title
@@ -1666,7 +1739,7 @@ function parseRequestQuoteSection(section, introSection, meta = {}) {
       const rawTitle = (nl === -1 ? raw : raw.slice(0, nl)).trim();
       const body = (nl === -1 ? "" : raw.slice(nl + 1)).trim();
       const title = rawTitle.replace(/^\d+\.\s*/, "").trim();
-      const text = splitParagraphs(body).join(" ").trim();
+      const text = sanitizeRequestStepText(splitParagraphs(body).join(" "));
       if (!title) continue;
       steps.push({
         title,
@@ -1686,12 +1759,7 @@ function parseRequestQuoteSection(section, introSection, meta = {}) {
       let m;
       while ((m = lineRe.exec(cleaned)) !== null) {
         const title = m[2].replace(/\.$/, "").trim();
-        const text = m[3]
-          .replace(/\n+/g, " ")
-          .replace(/<!--[\s\S]*?-->/g, "")
-          .replace(/^\*\*\s*/, "")
-          .replace(/\s*\*\*$/, "")
-          .trim();
+        const text = sanitizeRequestStepText(m[3]);
         if (!title) continue;
         steps.push({
           title,
@@ -1715,7 +1783,7 @@ function parseRequestQuoteSection(section, introSection, meta = {}) {
       if (match) {
         steps.push({
           title: match[2].trim(),
-          text: match[3].replace(/^\*\*\s*/, "").trim(),
+          text: sanitizeRequestStepText(match[3]),
           icon: requestStepIcon(match[2], steps.length),
         });
       }
@@ -1724,12 +1792,16 @@ function parseRequestQuoteSection(section, introSection, meta = {}) {
 
   const capped = steps.slice(0, 4).map((s, i) => ({
     ...s,
+    title: stripEmptyHtmlAnchors(s.title),
+    text: sanitizeRequestStepText(s.text),
     icon: requestStepIcon(s.title, i),
   }));
 
   let intro = "";
   if (introSection?.body) {
-    const introParas = splitParagraphs(stripHtmlComments(introSection.body)).filter(
+    const introParas = splitParagraphs(
+      stripEmptyHtmlAnchors(stripHtmlComments(introSection.body))
+    ).filter(
       (p) =>
         !/^</.test(p) &&
         !/^\[/.test(p) &&
@@ -1813,8 +1885,16 @@ function parseFaqSection(section) {
 
   if (!items.length) return null;
 
+  const faqHeading = section.heading || "Frequently Asked Questions";
+  const { lead, accent } = withAccentFallback(
+    faqHeading,
+    splitHeadingAccent(faqHeading)
+  );
+
   return {
-    heading: section.heading || "Frequently Asked Questions",
+    heading: faqHeading,
+    headingLead: lead,
+    headingAccent: accent,
     items,
   };
 }
@@ -2118,10 +2198,12 @@ export function parseCityMd(relativePath) {
     const brandGuess =
       (h1.match(/^(BMW|Jaguar|Land Rover|Mercedes-Benz|Range Rover)/i) ||
         [])[1] || "Engine";
+    const rebuildHeading = `${brandGuess} Engine Rebuilding and Engine Works`;
+    const { lead, accent } = splitRebuildHeading(rebuildHeading);
     rebuildSection = {
-      heading: `${brandGuess} Engine Rebuilding and Engine Works`,
-      headingLead: `${brandGuess} Engine Rebuilding`,
-      headingAccent: "and Engine Works",
+      heading: rebuildHeading,
+      headingLead: lead,
+      headingAccent: accent,
       intro: conditionSection.afterIntro,
       cards: conditionSection.extraBlocks.map((b, i) => ({
         ...b,
@@ -2132,7 +2214,6 @@ export function parseCityMd(relativePath) {
     conditionSection.extraBlocks = [];
   }
 
-  // Don't promote checklist H2 → H3; parseCostSection needs a clean pipe table
   const costRaw = takeMergedSection(
     sections,
     claimed,

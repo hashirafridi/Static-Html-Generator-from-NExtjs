@@ -56,7 +56,14 @@ export default function CityModelsAndPrices({ modelsSection, pricesSection }) {
           <div className="city-models__inner">
             <header className="city-models__header">
               <h2 id="city-models-heading" className="city-models__title">
-                {modelsSection.heading}
+                <span className="city-models__title-lead">
+                  {modelsSection.headingLead || modelsSection.heading}
+                </span>
+                {modelsSection.headingAccent ? (
+                  <span className="city-models__title-accent">
+                    {modelsSection.headingAccent}
+                  </span>
+                ) : null}
               </h2>
               <span className="city-s2__bar" aria-hidden="true" />
               {modelsSection.intro.length > 0 && (
@@ -149,7 +156,14 @@ export default function CityModelsAndPrices({ modelsSection, pricesSection }) {
           <div className="city-prices__inner">
             <header className="city-prices__header">
               <h2 id="city-prices-heading" className="city-prices__title">
-                {pricesSection.heading}
+                <span className="city-prices__title-lead">
+                  {pricesSection.headingLead || pricesSection.heading}
+                </span>
+                {pricesSection.headingAccent ? (
+                  <span className="city-prices__title-accent">
+                    {pricesSection.headingAccent}
+                  </span>
+                ) : null}
               </h2>
               {pricesSection.intro.map((p, idx) => (
                 <p key={idx} className="city-prices__intro">

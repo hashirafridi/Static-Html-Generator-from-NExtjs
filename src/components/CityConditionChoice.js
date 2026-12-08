@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { parseInlineMarkdown } from "../lib/parseCityMd";
+import IntroSeeMore from "./IntroSeeMore";
 
 function RichText({ text }) {
   const segments = parseInlineMarkdown(text);
@@ -102,22 +103,20 @@ export default function CityConditionChoice({ section }) {
             <Image
               src="/engine-images/bmw-b48b20a-petrol-engine.webp"
               alt=""
-              width={520}
-              height={360}
-              sizes="(max-width: 760px) 70vw, 420px"
+              width={640}
+              height={440}
+              sizes="(max-width: 760px) 36vw, 280px"
               className="city-s3__engine-img"
             />
           </div>
 
-          {intro.length > 0 && (
-            <div className="city-s3__intro-full">
-              {intro.map((p, i) => (
-                <p key={i} className="city-s3__lede">
-                  <RichText text={p} />
-                </p>
-              ))}
-            </div>
-          )}
+          {intro.length > 0 ? (
+            <IntroSeeMore
+              paragraphs={intro}
+              lines={3}
+              className="city-s3__intro-full"
+            />
+          ) : null}
         </div>
 
         {cards.length > 0 && (

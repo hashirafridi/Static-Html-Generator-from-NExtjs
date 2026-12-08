@@ -55,6 +55,9 @@ export default async function CityPage({ params }) {
       <CityCompareQuotes
         section={data.compareQuotesSection}
         cityImage={data.cityImage}
+        carImage={
+          data.modelsSection?.cards?.find((card) => card.image)?.image || null
+        }
       />
       <CityGuides section={data.guidesSection} cityImage={data.cityImage} />
       <CityRequestQuote

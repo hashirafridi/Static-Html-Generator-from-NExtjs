@@ -20,7 +20,7 @@ function RichText({ text }) {
 export default function CityFaq({ section }) {
   if (!section?.items?.length) return null;
 
-  const { heading, items } = section;
+  const { heading, headingLead, headingAccent, items } = section;
 
   return (
     <section className="city-s12" aria-labelledby="city-s12-heading">
@@ -36,7 +36,12 @@ export default function CityFaq({ section }) {
             <span className="city-s12__logo">ENGINE FINDERS</span>
           </span>
           <h2 id="city-s12-heading" className="city-s12__title">
-            {heading}
+            <span className="city-s12__title-lead">
+              {headingLead || heading}
+            </span>
+            {headingAccent ? (
+              <span className="city-s12__title-accent">{headingAccent}</span>
+            ) : null}
           </h2>
           <span className="city-s12__bar" aria-hidden="true" />
         </header>

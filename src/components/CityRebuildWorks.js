@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { parseInlineMarkdown } from "../lib/parseCityMd";
+import IntroSeeMore from "./IntroSeeMore";
 
 function RichText({ text }) {
   const segments = parseInlineMarkdown(text);
@@ -105,11 +106,11 @@ export default function CityRebuildWorks({ section }) {
                 </div>
                 <span className="rebuild-card__bar" aria-hidden="true" />
                 <div className="rebuild-card__body">
-                  {card.paragraphs.map((p, i) => (
-                    <p key={i}>
-                      <RichText text={p} />
-                    </p>
-                  ))}
+                  <IntroSeeMore
+                    paragraphs={card.paragraphs}
+                    lines={6}
+                    tone="card"
+                  />
                 </div>
               </article>
             ))}

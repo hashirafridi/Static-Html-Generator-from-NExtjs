@@ -46,9 +46,11 @@ const ICONS = {
   ),
 };
 
-export default function CityCompareQuotes({ section, cityImage }) {
+export default function CityCompareQuotes({ section, cityImage, carImage }) {
   if (!section) return null;
   const headerImage = cityImage || "/SLS-AMG.webp";
+  // Brand car from model cards on this page (X5, XF, Discovery, etc.)
+  const brandCarImage = carImage || null;
 
   const {
     headingLead,
@@ -111,6 +113,19 @@ export default function CityCompareQuotes({ section, cityImage }) {
               quality={90}
               className="city-s9__photo-img"
             />
+            {brandCarImage ? (
+              <div className="city-s9__car">
+                <Image
+                  src={brandCarImage}
+                  alt=""
+                  width={520}
+                  height={260}
+                  sizes="(max-width: 900px) 55vw, 360px"
+                  quality={90}
+                  className="city-s9__car-img"
+                />
+              </div>
+            ) : null}
           </div>
         </div>
 
