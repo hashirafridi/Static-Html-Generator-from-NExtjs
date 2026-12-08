@@ -1,4 +1,5 @@
 import { Outfit, Source_Sans_3 } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -24,7 +25,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${outfit.variable} ${sourceSans.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Same VRM lookup + /form/form redirect as index.html hero */}
+        <Script src="/asset/hero-logic.v2.js" strategy="afterInteractive" />
+      </body>
     </html>
   );
 }

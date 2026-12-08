@@ -145,49 +145,19 @@ function parseModelsSection(section, brand) {
 function parsePricesSection(section) {
   if (!section) return null;
 
-  const lines = stripHtmlComments(section.body).split("\n");
-  const tableStart = lines.findIndex((l) => l.trim().startsWith("|"));
-  let tableEnd = tableStart;
-  while (
-    tableEnd !== -1 &&
-    tableEnd < lines.length &&
-    lines[tableEnd].trim().startsWith("|")
-  ) {
-    tableEnd++;
-  }
+  const tableParts = parseGenericTable(section.body);
+  const intro = splitParagraphs(tableParts.before || "");
+  const headers = tableParts.headers;
+  const rows = tableParts.rows.map((cells) => ({
+    code: cells[0] || "",
+    engineType: cells[1] || "",
+    used: cells[2] || "",
+    reconditioned: cells[3] || "",
+    rebuilt: cells[4] || "",
+    cells,
+  }));
 
-  const intro =
-    tableStart > 0
-      ? splitParagraphs(lines.slice(0, tableStart).join("\n"))
-      : [];
-
-  const tableLines =
-    tableStart !== -1 ? lines.slice(tableStart, tableEnd) : [];
-
-  const parseRow = (line) =>
-    line
-      .trim()
-      .replace(/^\|/, "")
-      .replace(/\|$/, "")
-      .split("|")
-      .map((cell) => cell.trim());
-
-  const headers = tableLines.length > 0 ? parseRow(tableLines[0]) : [];
-  // Skip header row (0) and separator row (1)
-  const rows = tableLines.slice(2).map((line) => {
-    const cells = parseRow(line);
-    return {
-      code: cells[0] || "",
-      engineType: cells[1] || "",
-      used: cells[2] || "",
-      reconditioned: cells[3] || "",
-      rebuilt: cells[4] || "",
-      cells,
-    };
-  });
-
-  const afterTable =
-    tableEnd !== -1 ? splitParagraphs(lines.slice(tableEnd).join("\n")) : [];
+  const afterTable = splitParagraphs(tableParts.after || "");
 
   let cta = null;
   const disclaimer = [];
@@ -260,9 +230,23 @@ function parseGenericTable(body) {
   const tableStart = lines.findIndex((l) => l.trim().startsWith("|"));
   if (tableStart === -1) return { headers: [], rows: [], before: body, after: "" };
 
+  // Allow blank lines between pipe rows (common in some city MD exports)
   let tableEnd = tableStart;
-  while (tableEnd < lines.length && lines[tableEnd].trim().startsWith("|")) {
-    tableEnd++;
+  while (tableEnd < lines.length) {
+    const trimmed = lines[tableEnd].trim();
+    if (trimmed.startsWith("|")) {
+      tableEnd += 1;
+      continue;
+    }
+    if (trimmed === "") {
+      let look = tableEnd + 1;
+      while (look < lines.length && lines[look].trim() === "") look += 1;
+      if (look < lines.length && lines[look].trim().startsWith("|")) {
+        tableEnd = look;
+        continue;
+      }
+    }
+    break;
   }
 
   const parseRow = (line) =>
@@ -273,9 +257,18 @@ function parseGenericTable(body) {
       .split("|")
       .map((cell) => cell.trim());
 
-  const tableLines = lines.slice(tableStart, tableEnd);
+  const tableLines = lines
+    .slice(tableStart, tableEnd)
+    .map((l) => l.trim())
+    .filter((l) => l.startsWith("|"));
+
   const headers = tableLines.length ? parseRow(tableLines[0]) : [];
-  const rows = tableLines.slice(2).map((line) => parseRow(line));
+  // Skip header + markdown separator row (|---|---|)
+  const dataLines = tableLines.slice(1).filter((line) => {
+    const cells = parseRow(line);
+    return !cells.every((c) => /^:?-{3,}:?$/.test(c) || c === "");
+  });
+  const rows = dataLines.map((line) => parseRow(line));
 
   return {
     headers,
@@ -320,7 +313,9 @@ function parseConditionSection(section) {
     .map((c) => ({ title: c.title, paragraphs: c.paragraphs }));
 
   const afterH3Parts = (tableParts.after || "").split(/^###\s+/m);
-  const afterIntro = splitParagraphs(afterH3Parts[0] || "");
+  const afterIntro = splitParagraphs(afterH3Parts[0] || "").filter(
+    (p) => !/^\|/.test(p.trim())
+  );
   const afterBlocks = afterH3Parts.slice(1).map(toCard);
   const afterCards = afterBlocks.filter((c) => isConditionCardHeading(c.title));
   const afterExtras = afterBlocks
@@ -388,10 +383,50 @@ function parseConditionSection(section) {
 
 function rebuildIconKey(title, index) {
   const t = title.toLowerCase();
-  if (/works include|what should/i.test(t)) return "works";
-  if (/rebuild or|buy a replacement|or buy/i.test(t)) return "compare";
-  if (/rebuild|existing|already fitted/i.test(t)) return "rebuild";
+  if (/works include|what should|machining|written scope|engine works/i.test(t))
+    return "works";
+  if (/rebuild or|buy a replacement|or buy|separate routes|replacement/i.test(t))
+    return "compare";
+  if (/rebuild|existing|already fitted|own-engine|assessment|inspect/i.test(t))
+    return "rebuild";
   return ["rebuild", "works", "compare"][index % 3];
+}
+
+function rebuildCardTitleFromParagraph(text, index) {
+  const t = text || "";
+  if (
+    /separate routes|own-engine rebuild assesses|rebuilt replacement is a different|does not automatically rebuild/i.test(
+      t
+    )
+  ) {
+    return "Rebuild or Buy a Replacement";
+  }
+  if (
+    /own-engine assessment|strip-down and inspection|inspection charge and approval|beyond economical repair|still with the vehicle|inspect and rebuild that unit/i.test(
+      t
+    )
+  ) {
+    return "Rebuilding Your Existing Engine";
+  }
+  if (
+    /written scope|engine works can include|cylinder-head work|specialist machining|diagnosed requirements|machining, reused/i.test(
+      t
+    )
+  ) {
+    return "Engine Works and Machining";
+  }
+  if (
+    /initial estimate may change|before authorising work|agree the inspection charge/i.test(
+      t
+    )
+  ) {
+    return "Agree the Inspection Scope";
+  }
+  return [
+    "Rebuilding Your Existing Engine",
+    "Engine Works and Machining",
+    "Rebuild or Buy a Replacement",
+  ][index % 3];
 }
 
 function splitRebuildHeading(heading) {
@@ -402,6 +437,21 @@ function splitRebuildHeading(heading) {
   return splitHeadingAccent(heading);
 }
 
+function cardsFromRebuildParagraphs(paragraphs) {
+  return (paragraphs || [])
+    .map((p) => String(p || "").trim())
+    .filter(Boolean)
+    .slice(0, 3)
+    .map((text, index) => {
+      const title = rebuildCardTitleFromParagraph(text, index);
+      return {
+        title,
+        paragraphs: [text],
+        icon: rebuildIconKey(title, index),
+      };
+    });
+}
+
 /**
  * S4 — Engine rebuilding / engine works section.
  */
@@ -409,14 +459,51 @@ function parseRebuildSection(section) {
   if (!section) return null;
 
   const parts = stripHtmlComments(section.body).split(/^###\s+/m);
-  const intro = splitParagraphs(parts[0] || "");
-  const cards = parts.slice(1).map((raw, index) => {
+  let intro = splitParagraphs(parts[0] || "");
+  let cards = parts.slice(1).map((raw, index) => {
     const nl = raw.indexOf("\n");
     const title = (nl === -1 ? raw : raw.slice(0, nl)).trim();
     const body = nl === -1 ? "" : raw.slice(nl + 1).trim();
     return {
       title,
       paragraphs: splitParagraphs(body),
+      icon: rebuildIconKey(title, index),
+    };
+  });
+
+  // Gateshead-style: one promoted twin H2 with several paras → fill the 3-card row
+  if (
+    cards.length === 1 &&
+    cards[0].paragraphs.length >= 2 &&
+    /rebuild|replacement|existing engine|engine works|machining|assessment/i.test(
+      cards[0].title
+    )
+  ) {
+    cards = cardsFromRebuildParagraphs(cards[0].paragraphs);
+  }
+
+  // Glasgow-style: prose-only rebuild H2 → keep first para as lede, rest as cards
+  if (!cards.length && intro.length >= 2) {
+    const bodyParas = intro.slice(1);
+    intro = intro.slice(0, 1);
+    cards = cardsFromRebuildParagraphs(bodyParas);
+  }
+
+  // Deduplicate titles if heuristics collide
+  const seen = new Set();
+  cards = cards.map((card, index) => {
+    let title = card.title;
+    if (seen.has(title.toLowerCase())) {
+      title = [
+        "Rebuilding Your Existing Engine",
+        "Engine Works and Machining",
+        "Rebuild or Buy a Replacement",
+      ][index % 3];
+    }
+    seen.add(title.toLowerCase());
+    return {
+      ...card,
+      title,
       icon: rebuildIconKey(title, index),
     };
   });
@@ -449,6 +536,16 @@ function splitCostHeading(heading) {
   const m = heading.match(/^(.*?)(\bcost\??\s*)$/i);
   if (m && m[1].trim()) {
     return { lead: m[1].trim(), accent: m[2].trim() };
+  }
+  const quotation = heading.match(/^(.*?)(\band\s+complete\s+quotation)\s*$/i);
+  if (quotation && quotation[1].trim()) {
+    return { lead: quotation[1].trim(), accent: quotation[2].trim() };
+  }
+  const repairCost = heading.match(
+    /^(.*?)(\band\s+the\s+complete\s+repair\s+cost)\s*$/i
+  );
+  if (repairCost && repairCost[1].trim()) {
+    return { lead: repairCost[1].trim(), accent: repairCost[2].trim() };
   }
   return splitHeadingAccent(heading);
 }
@@ -624,14 +721,17 @@ function synthesizeCompatFromProse(paragraphs) {
     for (const s of sentences) {
       if (isMatchSentence(s)) {
         matchSents.push(s);
-      } else if (isProvideSentence(s) || (introSents.length >= 2 && matchSents.length === 0)) {
+      } else if (isProvideSentence(s)) {
         provideSents.push(s);
-      } else if (introSents.length < 2 && provideSents.length === 0 && matchSents.length === 0) {
-        introSents.push(s);
       } else if (matchSents.length > 0) {
+        // Continue the matching checklist once it has started
         matchSents.push(s);
-      } else {
+      } else if (provideSents.length > 0) {
+        // Continue the provide checklist once it has started
         provideSents.push(s);
+      } else {
+        // Architecture / lead copy stays in the lede until a clear checklist cue
+        introSents.push(s);
       }
     }
   }
@@ -708,6 +808,9 @@ function parseCompatibilitySection(section) {
         icon: "gear",
         items: parseCompatListItems(body, matchItemIcon),
       };
+    } else {
+      // Promoted twin H2s (e.g. "Identifying the Correct Engine") → keep as prose
+      intro = intro.concat(pulled.rest.map(stripGuideSentence).filter(Boolean));
     }
   }
 
@@ -754,7 +857,7 @@ function parseCompatibilitySection(section) {
     if (link && /guide/i.test(link.label)) cta = link;
   }
 
-  // Always try to keep a note left of the CTA (ref footer bar)
+  // Footer VIN note beside the CTA — never empty the section lede to fill it
   if (vinNote.length === 0) {
     const candidates = [];
     for (const p of [...intro, ...(matchCard?.items || []).map((i) => i.text)]) {
@@ -768,8 +871,7 @@ function parseCompatibilitySection(section) {
     }
     if (candidates.length) {
       vinNote = [candidates[candidates.length - 1]];
-      // Avoid duplicating that sentence inside intro / match checklist
-      intro = intro
+      const strippedIntro = intro
         .map((p) =>
           p
             .split(/(?<=[.!?])\s+/)
@@ -778,32 +880,46 @@ function parseCompatibilitySection(section) {
             .join(" ")
         )
         .filter(Boolean);
+      // Only dedupe from intro when other lede copy remains
+      if (strippedIntro.length > 0) {
+        intro = strippedIntro;
+      }
       if (matchCard?.items?.length) {
-        matchCard = {
-          ...matchCard,
-          items: matchCard.items.filter(
-            (item) =>
-              !vinNote.some((n) => item.text.includes(n) || n.includes(item.text))
-          ),
-        };
+        const filtered = matchCard.items.filter(
+          (item) =>
+            !vinNote.some((n) => item.text.includes(n) || n.includes(item.text))
+        );
+        if (filtered.length) {
+          matchCard = { ...matchCard, items: filtered };
+        }
       }
     } else if (intro.length) {
-      // Last resort: keep a short lead sentence beside the CTA
+      // Copy a lead sentence into the footer; keep the lede intact
       const leadSent = intro[0]
         .split(/(?<=[.!?])\s+/)
         .map((s) => s.trim())
         .filter((s) => s.length > 40)[0];
       if (leadSent) {
         vinNote = [leadSent];
-        intro = intro
-          .map((p) =>
-            p
-              .split(/(?<=[.!?])\s+/)
-              .map((s) => s.trim())
-              .filter((s) => s !== leadSent)
-              .join(" ")
-          )
-          .filter(Boolean);
+      }
+    }
+  }
+
+  // If synthesis / footer logic still left the lede empty, rebuild one from cards
+  if (!intro.length) {
+    const fallback =
+      provideCard?.items?.[0]?.text ||
+      matchCard?.items?.[0]?.text ||
+      vinNote[0] ||
+      "";
+    if (fallback) {
+      intro = [fallback];
+      if (provideCard?.items?.length && provideCard.items[0].text === fallback) {
+        provideCard = {
+          ...provideCard,
+          items: provideCard.items.slice(1),
+        };
+        if (!provideCard.items.length) provideCard = null;
       }
     }
   }
@@ -1713,7 +1829,9 @@ function parseCostSection(section, services = []) {
 
   const tableParts = parseGenericTable(section.body);
   const before = splitParagraphs(tableParts.before || "");
-  const afterRaw = splitParagraphs(tableParts.after || "");
+  const afterRaw = splitParagraphs(tableParts.after || "").filter(
+    (p) => !/^\|/.test(p.trim())
+  );
 
   let cta = null;
   const after = [];
@@ -1734,10 +1852,10 @@ function parseCostSection(section, services = []) {
       p
     )
   );
-  const footerNote =
+  let footerNote =
     footerFromAfter.length > 0 ? footerFromAfter : before.slice(1);
 
-  // Right info box: all remaining after-table copy (nothing dropped)
+  // Right info box: remaining after-table copy, else spare before-table notes
   let infoParagraphs = after.filter((p) => !footerFromAfter.includes(p));
 
   // Build a clear rebuilt-price lead from hero hooks when MD has no £ callout
@@ -1756,16 +1874,31 @@ function parseCostSection(section, services = []) {
   }
 
   // If still empty, keep any leftover before-table notes in the info box
-  if (infoParagraphs.length === 0 && before.length > 1 && footerFromAfter.length > 0) {
+  if (
+    infoParagraphs.length === 0 &&
+    before.length > 1 &&
+    footerFromAfter.length > 0
+  ) {
     infoParagraphs = before.slice(1);
   }
 
-  const rows = tableParts.rows.map((cells) => ({
-    item: cells[0] || "",
-    detail: cells.slice(1).join(" ").trim(),
-    icon: costRowIcon(cells[0] || ""),
-    cells,
-  }));
+  // If the table had no trailing copy, promote spare before-table notes into the info box
+  // so the right-hand card still appears on quotation-style pages.
+  if (infoParagraphs.length === 0 && before.length > 1) {
+    infoParagraphs = before.slice(1);
+    if (footerFromAfter.length === 0) {
+      footerNote = [];
+    }
+  }
+
+  const rows = tableParts.rows
+    .filter((cells) => (cells[0] || "").trim().length > 0)
+    .map((cells) => ({
+      item: cells[0] || "",
+      detail: cells.slice(1).join(" ").trim(),
+      icon: costRowIcon(cells[0] || ""),
+      cells,
+    }));
 
   const { lead, accent } = splitCostHeading(section.heading);
 
@@ -1781,6 +1914,73 @@ function parseCostSection(section, services = []) {
     infoParagraphs,
     cta,
   };
+}
+
+/**
+ * Merge related H2 blocks that some city MDs split apart
+ * (empty duplicate headings, cost intro + checklist table, etc.).
+ * Keeps document order; optionally promotes secondary headings to H3.
+ */
+function mergeMatchedSections(matches, { promoteHeadings = true } = {}) {
+  const usable = (matches || []).filter(
+    (s) => s && (String(s.body || "").trim() || String(s.heading || "").trim())
+  );
+  if (!usable.length) return null;
+
+  // Keep source document order so split sections stay coherent
+  const withBody = usable.filter((s) => String(s.body || "").trim().length > 0);
+  const headingSource =
+    withBody.find((s) => String(s.heading || "").trim().length > 0) ||
+    usable[0];
+
+  const chunks = [];
+  for (const s of usable) {
+    const body = String(s.body || "").trim();
+    if (!body) continue;
+    if (chunks.some((c) => c.includes(body))) continue;
+
+    const heading = String(s.heading || "").trim();
+    const sameHeading =
+      heading &&
+      headingSource.heading &&
+      heading.toLowerCase() === String(headingSource.heading).toLowerCase();
+    const hasOwnH3 = /^###\s+/m.test(body);
+    const isFirstChunk = chunks.length === 0;
+
+    if (
+      promoteHeadings &&
+      !isFirstChunk &&
+      heading &&
+      !sameHeading &&
+      !hasOwnH3 &&
+      body.length > 60
+    ) {
+      chunks.push(`### ${heading}\n\n${body}`);
+    } else {
+      chunks.push(body);
+    }
+  }
+
+  return {
+    heading: headingSource.heading || usable[0].heading,
+    body: chunks.join("\n\n"),
+  };
+}
+
+function claimSections(claimed, sections, matches) {
+  for (const s of matches || []) {
+    const idx = sections.indexOf(s);
+    if (idx >= 0) claimed.add(idx);
+  }
+}
+
+function takeMergedSection(sections, claimed, predicate, options) {
+  const matches = sections.filter(
+    (s, idx) => !claimed.has(idx) && predicate(s, idx)
+  );
+  const merged = mergeMatchedSections(matches, options);
+  claimSections(claimed, sections, matches);
+  return merged;
 }
 
 /**
@@ -1861,41 +2061,50 @@ export function parseCityMd(relativePath) {
   }
 
   const models = parseHeroModels(heroBlock);
-
-  // Semantic H2 lookup for S2 (Models + Prices)
-  const pricesRaw = sections.find((s) => /prices/i.test(s.heading));
-  const modelsRaw =
-    sections.find(
-      (s) =>
-        s !== pricesRaw &&
-        /model|vehicle|finding the correct/i.test(s.heading)
-    ) || sections[0];
-
+  const claimed = new Set();
   const brandFromSlug = slugBrandFromPath(relativePath);
+
+  // Semantic H2 lookup — merge split/duplicate city-MD headings so content isn't dropped
+  const pricesRaw = takeMergedSection(sections, claimed, (s) =>
+    /prices/i.test(s.heading) &&
+    !/complete quotation|how much|cost\?/i.test(s.heading)
+  );
+
+  let modelsRaw = takeMergedSection(
+    sections,
+    claimed,
+    (s) =>
+      /engines by model|replacement engines for|by model|engines for (?:your )?vehicle|model range/i.test(
+        s.heading
+      ) ||
+      (/model/i.test(s.heading) &&
+        !/correct|identif|compatib|architecture|finding the/i.test(s.heading))
+  );
+  // Aberdeen-style pages open with a vehicle-fit H2 instead of "by model"
+  if (!modelsRaw && sections[0] && !claimed.has(0)) {
+    claimed.add(0);
+    modelsRaw = sections[0];
+  }
+
   const modelsSection = parseModelsSection(modelsRaw, brandFromSlug);
   const pricesSection = parsePricesSection(pricesRaw);
 
-  const conditionRaw = sections.find(
-    (s) =>
-      s !== pricesRaw &&
-      s !== modelsRaw &&
-      /used|reconditioned|difference|which should you choose|choosing between/i.test(
-        s.heading
-      ) &&
-      !(/engine rebuilding|engine works/i.test(s.heading) &&
-        !/used|reconditioned/i.test(s.heading))
+  const conditionRaw = takeMergedSection(sections, claimed, (s) =>
+    /used|reconditioned|difference|which should you choose|choosing between|remanufactured\?/i.test(
+      s.heading
+    ) &&
+    !(
+      /engine rebuilding|engine works/i.test(s.heading) &&
+      !/used|reconditioned/i.test(s.heading)
+    )
   );
   const conditionSection = parseConditionSection(conditionRaw);
 
-  const rebuildRaw = sections.find(
-    (s) =>
-      s !== pricesRaw &&
-      s !== modelsRaw &&
-      s !== conditionRaw &&
-      /rebuild|engine works/i.test(s.heading) &&
-      !/used|reconditioned|prices|cost|how much|difference|which should|choosing between/i.test(
-        s.heading
-      )
+  const rebuildRaw = takeMergedSection(sections, claimed, (s) =>
+    /rebuild|engine works/i.test(s.heading) &&
+    !/used|reconditioned|prices|cost|how much|difference|which should|choosing between|remanufactured\?/i.test(
+      s.heading
+    )
   );
   let rebuildSection = parseRebuildSection(rebuildRaw);
 
@@ -1923,128 +2132,74 @@ export function parseCityMd(relativePath) {
     conditionSection.extraBlocks = [];
   }
 
-  const costRaw = sections.find(
+  // Don't promote checklist H2 → H3; parseCostSection needs a clean pipe table
+  const costRaw = takeMergedSection(
+    sections,
+    claimed,
     (s) =>
-      s !== pricesRaw &&
-      s !== modelsRaw &&
-      s !== conditionRaw &&
-      s !== rebuildRaw &&
-      (/how much|cost\?|complete quotation|replacement (engine )?cost|complete repair cost|quotation/i.test(
+      /how much|cost\?|complete quotation|quotation checklist|replacement (engine )?cost|complete repair cost|quotation/i.test(
         s.heading
-      ) ||
-        /replacement engine prices/i.test(s.heading))
+      ) || /replacement engine prices/i.test(s.heading),
+    { promoteHeadings: false }
   );
   const costSection = parseCostSection(costRaw, services);
 
-  const compatibilityRaw = sections.find(
+  // Flat-merge architecture + identify twins so prose synthesises into S6 cards
+  const compatibilityRaw = takeMergedSection(
+    sections,
+    claimed,
     (s) =>
-      s !== pricesRaw &&
-      s !== modelsRaw &&
-      s !== conditionRaw &&
-      s !== rebuildRaw &&
-      s !== costRaw &&
-      /compatib|identif|checking .{0,40}codes|correct .{0,40}engine/i.test(
+      /compatib|identif|architecture|checking .{0,40}codes|correct .{0,40}engine/i.test(
         s.heading
       ) &&
-      !/how much|cost|prices|rebuild|used|reconditioned|deliver|fitting|quote|faq|guide|request|find your|find the|model|vehicle|difference|which should|choosing between/i.test(
+      !/how much|cost|prices|rebuild|used|reconditioned|deliver|fitting|quote|faq|guide|request|find your|find the|model|vehicle|difference|which should|choosing between|remanufactured\?/i.test(
         s.heading
-      )
+      ),
+    { promoteHeadings: false }
   );
   const compatibilitySection = parseCompatibilitySection(compatibilityRaw);
 
-  const deliveryRaw = sections.find(
-    (s) =>
-      s !== pricesRaw &&
-      s !== modelsRaw &&
-      s !== conditionRaw &&
-      s !== rebuildRaw &&
-      s !== costRaw &&
-      s !== compatibilityRaw &&
-      /deliver|fitting|transport/i.test(s.heading) &&
-      !/how much|cost|prices|rebuild|used|reconditioned|compatib|identif|quote|faq|guide|request|before your|before the|preparing|compare |find your|find the|fitment distinctions|difference|which should|choosing between/i.test(
-        s.heading
-      )
+  const deliveryRaw = takeMergedSection(sections, claimed, (s) =>
+    /deliver|fitting|transport/i.test(s.heading) &&
+    !/how much|cost|prices|rebuild|used|reconditioned|compatib|identif|quote|faq|guide|request|before your|before the|preparing|compare |find your|find the|fitment distinctions|difference|which should|choosing between/i.test(
+      s.heading
+    )
   );
   const deliverySection = parseDeliverySection(deliveryRaw, city);
 
-  const beforeReplaceRaw = sections.find(
-    (s) =>
-      s !== pricesRaw &&
-      s !== modelsRaw &&
-      s !== conditionRaw &&
-      s !== rebuildRaw &&
-      s !== costRaw &&
-      s !== compatibilityRaw &&
-      s !== deliveryRaw &&
-      (/before .{0,60}(replaced|installed|removed)|checks before|preparing for the replacement|original failure/i.test(
-        s.heading
-      ) ||
-        /^before the replacement/i.test(s.heading)) &&
-      !/how much|cost|prices|rebuild|used|reconditioned|deliver|fitting|compatib|identif|quote|faq|guide|request|compare |find your|find the|further reading|buying/i.test(
-        s.heading
-      )
+  const beforeReplaceRaw = takeMergedSection(sections, claimed, (s) =>
+    (/before .{0,60}(replaced|installed|removed)|checks before|preparing for the replacement|original failure/i.test(
+      s.heading
+    ) ||
+      /^before the replacement/i.test(s.heading)) &&
+    !/how much|cost|prices|rebuild|used|reconditioned|deliver|fitting|compatib|identif|quote|faq|guide|request|compare |find your|find the|further reading|buying/i.test(
+      s.heading
+    )
   );
   const beforeReplaceSection = parseBeforeReplaceSection(beforeReplaceRaw);
 
-  const compareQuotesRaw = sections.find(
-    (s) =>
-      s !== pricesRaw &&
-      s !== modelsRaw &&
-      s !== conditionRaw &&
-      s !== rebuildRaw &&
-      s !== costRaw &&
-      s !== compatibilityRaw &&
-      s !== deliveryRaw &&
-      s !== beforeReplaceRaw &&
-      (/compare .{0,80}(through engine finders|supplier responses)/i.test(
-        s.heading
-      ) ||
-        /through engine finders\s*$/i.test(s.heading)) &&
-      !/how much|cost|prices|rebuild|used|reconditioned|deliver|fitting|compatib|identif|faq|guide|request|before your|before the|buying|further reading|find your|find the/i.test(
-        s.heading
-      )
+  const compareQuotesRaw = takeMergedSection(sections, claimed, (s) =>
+    (/compare .{0,80}(through engine finders|supplier responses)|how engine finders helps|engine finders (helps|compare)|compare suppliers/i.test(
+      s.heading
+    ) ||
+      /through engine finders\s*$/i.test(s.heading)) &&
+    !/how much|cost|prices|rebuild|used|reconditioned|deliver|fitting|compatib|identif|faq|guide|request|before your|before the|buying|further reading|find your|find the/i.test(
+      s.heading
+    )
   );
-  const compareQuotesIdx = compareQuotesRaw
-    ? sections.indexOf(compareQuotesRaw)
-    : -1;
-  const compareFallbackRaw =
-    compareQuotesIdx >= 0
-      ? sections
-          .slice(compareQuotesIdx + 1, compareQuotesIdx + 3)
-          .find((s) =>
-            /how engine finders helps|engine finders (helps|compare)|compare suppliers/i.test(
-              s.heading
-            )
-          )
-      : sections.find((s) =>
-          /how engine finders helps|engine finders (helps|compare)/i.test(
-            s.heading
-          )
-        );
   const compareQuotesSection = parseCompareQuotesSection(
     compareQuotesRaw,
-    compareFallbackRaw
+    null
   );
 
-  const guidesRaw = sections.find(
-    (s) =>
-      s !== pricesRaw &&
-      s !== modelsRaw &&
-      s !== conditionRaw &&
-      s !== rebuildRaw &&
-      s !== costRaw &&
-      s !== compatibilityRaw &&
-      s !== deliveryRaw &&
-      s !== beforeReplaceRaw &&
-      s !== compareQuotesRaw &&
-      s !== compareFallbackRaw &&
-      (/buying and engine guides|buying guides and further|further buying and engine|useful buying and engine|^further reading$|engine guides\s*$/i.test(
-        s.heading
-      ) ||
-        /^buying guides\b/i.test(s.heading)) &&
-      !/before you choose|compare .+through|supplier responses|how engine finders|request your|request .+quote|faq|how much|deliver|before your|before the|compatib|rebuild|used or|which should/i.test(
-        s.heading
-      )
+  const guidesRaw = takeMergedSection(sections, claimed, (s) =>
+    (/buying and engine guides|buying guides and further|further buying and engine|useful buying and engine|^further reading$|engine guides\s*$/i.test(
+      s.heading
+    ) ||
+      /^buying guides\b/i.test(s.heading)) &&
+    !/before you choose|compare .+through|supplier responses|how engine finders|request your|request .+quote|faq|how much|deliver|before your|before the|compatib|rebuild|used or|which should/i.test(
+      s.heading
+    )
   );
   const guidesSection = parseGuidesSection(guidesRaw, {
     brand: brandFromSlug,
@@ -2054,32 +2209,19 @@ export function parseCityMd(relativePath) {
   });
 
   const requestQuoteRaw =
-    sections.find(
+    takeMergedSection(
+      sections,
+      claimed,
       (s) =>
-        s !== pricesRaw &&
-        s !== modelsRaw &&
-        s !== conditionRaw &&
-        s !== rebuildRaw &&
-        s !== costRaw &&
-        s !== compatibilityRaw &&
-        s !== deliveryRaw &&
-        s !== beforeReplaceRaw &&
-        s !== compareQuotesRaw &&
-        s !== compareFallbackRaw &&
-        s !== guidesRaw &&
         /request .{0,80}quote/i.test(s.heading) &&
         !/compare |faq|guide|buying|further reading|before you/i.test(s.heading)
     ) ||
-    sections.find(
-      (s) =>
-        s !== guidesRaw &&
-        /how the .{0,40}enquiry works/i.test(s.heading)
+    takeMergedSection(sections, claimed, (s) =>
+      /how the .{0,40}enquiry works/i.test(s.heading)
     );
-  const requestIntroRaw = sections.find(
-    (s) =>
-      s !== requestQuoteRaw &&
-      s !== guidesRaw &&
-      /start (?:your|the) .{0,40}enquir/i.test(s.heading)
+
+  const requestIntroRaw = takeMergedSection(sections, claimed, (s) =>
+    /start (?:your|the) .{0,40}enquir/i.test(s.heading)
   );
   const requestQuoteSection = parseRequestQuoteSection(
     requestQuoteRaw,
@@ -2091,13 +2233,9 @@ export function parseCityMd(relativePath) {
     }
   );
 
-  const faqRaw = sections.find(
-    (s) =>
-      s !== requestQuoteRaw &&
-      s !== guidesRaw &&
-      s !== compareQuotesRaw &&
-      (/frequently asked questions|^faqs?$/i.test(s.heading) ||
-        /^common questions$/i.test(s.heading))
+  const faqRaw = takeMergedSection(sections, claimed, (s) =>
+    /frequently asked questions|^faqs?$/i.test(s.heading) ||
+    /^common questions$/i.test(s.heading)
   );
   const faqSection = parseFaqSection(faqRaw);
 

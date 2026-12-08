@@ -59,10 +59,18 @@ function UkFlag() {
   );
 }
 
-function QuoteForm({ idSuffix = "" }) {
+/** IDs must match asset/hero-logic.v2.js (same as index.html hero). */
+const VRM_CONTROL_IDS = {
+  primary: { input: "vehicle-input", button: "fetch-button" },
+  mobile: { input: "vehicle-input2", button: "fetch-button2" },
+};
+
+function QuoteForm({ variant = "primary" }) {
+  const ids = VRM_CONTROL_IDS[variant] || VRM_CONTROL_IDS.primary;
+
   return (
-    <form className="quote-box__form" action="#" method="get">
-      <label className="sr-only" htmlFor={`vehicle-reg${idSuffix}`}>
+    <div className="quote-box__form">
+      <label className="sr-only" htmlFor={ids.input}>
         Vehicle registration
       </label>
       <div className="reg-plate">
@@ -71,19 +79,22 @@ function QuoteForm({ idSuffix = "" }) {
           <span className="reg-plate__gb">UK</span>
         </span>
         <input
-          id={`vehicle-reg${idSuffix}`}
-          name="reg"
+          id={ids.input}
+          name="vrm"
           type="text"
           placeholder="REG HERE"
-          className="reg-plate__input"
+          className="reg-plate__input vehicle-inp"
           autoComplete="off"
           maxLength={8}
+          spellCheck={false}
+          inputMode="text"
+          autoCapitalize="characters"
         />
       </div>
-      <button type="submit" className="quote-box__cta">
+      <button type="button" id={ids.button} className="quote-box__cta">
         Get Free Quote <span aria-hidden="true">›</span>
       </button>
-    </form>
+    </div>
   );
 }
 
@@ -268,7 +279,7 @@ export default function CityHero({ data }) {
                 <p className="quote-box__sub">
                   To Find The Best Supplier Near You
                 </p>
-                <QuoteForm idSuffix="-desktop" />
+                <QuoteForm variant="primary" />
               </div>
               <TrustBadges />
             </aside>
@@ -324,7 +335,7 @@ export default function CityHero({ data }) {
                 To Find The Best Supplier Near You
               </p>
             </div>
-            <QuoteForm idSuffix="-mobile" />
+            <QuoteForm variant="mobile" />
             <TrustBadges stacked />
           </aside>
 

@@ -113,11 +113,12 @@ export default function CityCostGuide({ section }) {
             </div>
             <div className="city-s5__engine">
               <Image
-                src="/engine-images/bmw-n47d20c-diesel-engine.webp"
+                src="/engine-images/bmw-s58b3b-twin-turbo-m-engine.webp"
                 alt=""
-                width={320}
-                height={220}
-                sizes="(max-width: 760px) 96px, 180px"
+                width={520}
+                height={360}
+                sizes="(max-width: 900px) 92px, 265px"
+                quality={90}
                 className="city-s5__engine-img"
               />
             </div>
