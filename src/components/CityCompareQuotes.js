@@ -109,8 +109,8 @@ export default function CityCompareQuotes({ section, cityImage, carImage }) {
               src={headerImage}
               alt=""
               fill
-              sizes="(max-width: 900px) 42vw, 380px"
-              quality={90}
+              sizes="(max-width: 900px) 70vw, 720px"
+              quality={100}
               className="city-s9__photo-img"
             />
             {brandCarImage ? (
@@ -118,10 +118,10 @@ export default function CityCompareQuotes({ section, cityImage, carImage }) {
                 <Image
                   src={brandCarImage}
                   alt=""
-                  width={520}
-                  height={260}
-                  sizes="(max-width: 900px) 55vw, 360px"
-                  quality={90}
+                  width={480}
+                  height={240}
+                  sizes="(max-width: 900px) 48vw, 300px"
+                  quality={95}
                   className="city-s9__car-img"
                 />
               </div>

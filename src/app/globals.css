@@ -46,11 +46,6 @@ body {
   overflow-x: clip;
 }
 
-/* Title-case every word in page H2s (e.g. "Finding The Correct BMW Engine…") */
-main h2 {
-  text-transform: capitalize;
-}
-
 :focus-visible {
   outline: 2px solid var(--ef-accent);
   outline-offset: 2px;
@@ -3758,16 +3753,21 @@ img {
 
 .city-s9__photo-img {
   object-fit: cover;
-  object-position: 55% 40%;
+  /* Slightly wider framing than the old 55%/40% crop (reads more zoomed-out) */
+  object-position: 48% 42%;
+  /* Keep city photo sharp — no blur filters on the bg */
+  filter: none;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .city-s9__car {
   position: absolute;
-  left: 24%;
-  right: 10%;
+  left: 22%;
+  right: 8%;
   bottom: 0;
   top: auto;
-  height: 34%;
+  height: 38%;
   z-index: 2;
   display: flex;
   align-items: flex-end;
@@ -3782,7 +3782,7 @@ img {
   object-position: center bottom;
   /* Knock out black studio backdrop so the car sits on the city photo */
   mix-blend-mode: screen;
-  filter: drop-shadow(0 10px 18px rgba(8, 20, 40, 0.35));
+  filter: drop-shadow(0 8px 14px rgba(8, 20, 40, 0.3));
 }
 
 .city-s9__bottom {
@@ -5236,6 +5236,143 @@ img {
 
   .city-prices__footnote {
     font-size: calc(0.76rem + var(--ef-copy-bump));
+  }
+}
+
+/* ——— Site footer (from index.html EF:FOOTER) ——— */
+.ef-site-footer {
+  margin-top: 3rem;
+  padding: 1.5rem 0 0;
+  background: #111827;
+  color: #ffffff;
+}
+
+.ef-site-footer__inner {
+  width: min(100% - 2rem, 1280px);
+  margin: 0 auto;
+}
+
+.ef-site-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem 0.5rem;
+}
+
+.ef-site-footer__heading {
+  margin: 0 0 1.25rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.ef-site-footer__text {
+  margin: 0;
+  color: #9ca3af;
+  line-height: 1.65;
+  font-size: 0.95rem;
+}
+
+.ef-site-footer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.ef-site-footer__list a,
+.ef-site-footer__contact a {
+  color: #9ca3af;
+  text-decoration: none;
+}
+
+.ef-site-footer__list a:hover,
+.ef-site-footer__contact a:hover,
+.ef-site-footer__social a:hover {
+  color: #ffffff;
+}
+
+.ef-site-footer__contact {
+  margin: 0 0 0.85rem;
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.95rem;
+}
+
+.ef-site-footer__contact i {
+  color: #2d567c !important;
+  width: 1.1rem;
+  text-align: center;
+}
+
+.ef-site-footer__bottom {
+  margin-top: 1.25rem;
+  padding: 1rem 1rem 1.35rem;
+  border-top: 1px solid #374151;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: center;
+}
+
+.ef-site-footer__social {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.35rem;
+}
+
+.ef-site-footer__social a {
+  color: #9ca3af;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.ef-site-footer__copy {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .ef-site-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+
+  .ef-site-footer__col {
+    padding-left: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ef-site-footer__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ef-site-footer__col--links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ef-site-footer__col--links .ef-site-footer__heading {
+    margin-left: -5rem;
+    align-self: flex-start;
+  }
+
+  .ef-site-footer__col--links .ef-site-footer__list {
+    width: max-content;
+  }
+
+  .ef-site-footer__col {
+    padding-left: 0;
+  }
+
+  .ef-site-footer__col--contact {
+    padding-left: 1.25rem;
   }
 }
 

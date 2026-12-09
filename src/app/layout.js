@@ -1,5 +1,6 @@
 import { Outfit, Source_Sans_3 } from "next/font/google";
 import Script from "next/script";
+import SiteFooter from "../components/SiteFooter";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -25,8 +26,16 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${outfit.variable} ${sourceSans.variable}`}>
+      <head>
+        {/* Same icon set as index.html footer */}
+        <link
+          rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        />
+      </head>
       <body>
         {children}
+        <SiteFooter />
         {/* Same VRM lookup + /form/form redirect as index.html hero */}
         <Script src="/asset/hero-logic.v2.js" strategy="afterInteractive" />
       </body>

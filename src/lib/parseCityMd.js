@@ -38,6 +38,95 @@ export function cityMdExists(slug) {
   return fs.existsSync(path.join(contentAbsoluteDir(), `${slug}.md`));
 }
 
+/**
+ * Title-case H2s: capitalize major words, keep small connectors lowercase
+ * (the, and, to, of, …) unless first/last. Preserve acronyms (BMW, VAT, FAQ).
+ */
+const HEADING_SMALL_WORDS = new Set([
+  "a",
+  "an",
+  "the",
+  "and",
+  "but",
+  "or",
+  "nor",
+  "for",
+  "on",
+  "at",
+  "to",
+  "by",
+  "of",
+  "in",
+  "as",
+  "vs",
+  "via",
+  "per",
+  "with",
+  "from",
+  "into",
+  "onto",
+  "upon",
+  "over",
+  "than",
+  "that",
+]);
+
+function titleCaseHeadingWord(word, forceCapitalize) {
+  if (!word) return word;
+  const match = String(word).match(/^([^A-Za-z0-9]*)([A-Za-z0-9][A-Za-z0-9']*)([^A-Za-z0-9]*)$/);
+  if (!match) return word;
+  const [, lead, core, trail] = match;
+
+  // Keep all-caps acronyms / short codes (BMW, VAT, FAQ, UK, NE)
+  if (/^[A-Z]{2,}$/.test(core)) return `${lead}${core}${trail}`;
+  // Keep engine-style codes (N47, B48, S58B30)
+  if (/^[A-Z]{1,3}\d+[A-Z0-9]*$/i.test(core) && core === core.toUpperCase()) {
+    return `${lead}${core}${trail}`;
+  }
+
+  const lower = core.toLowerCase();
+  if (!forceCapitalize && HEADING_SMALL_WORDS.has(lower)) {
+    return `${lead}${lower}${trail}`;
+  }
+  return `${lead}${lower.charAt(0).toUpperCase()}${lower.slice(1)}${trail}`;
+}
+
+export function toHeadingTitleCase(heading) {
+  const raw = String(heading || "").trim();
+  if (!raw) return raw;
+
+  const tokens = raw.split(/(\s+)/);
+  const wordIndexes = [];
+  tokens.forEach((token, index) => {
+    if (token && !/^\s+$/.test(token) && /[A-Za-z0-9]/.test(token)) {
+      wordIndexes.push(index);
+    }
+  });
+  if (!wordIndexes.length) return raw;
+
+  const firstIdx = wordIndexes[0];
+  const lastIdx = wordIndexes[wordIndexes.length - 1];
+
+  return tokens
+    .map((token, index) => {
+      if (!wordIndexes.includes(index)) return token;
+      const force = index === firstIdx || index === lastIdx;
+      if (token.includes("-")) {
+        const parts = token.split("-");
+        return parts
+          .map((part, partIndex) => {
+            const isEdgePart =
+              partIndex === 0 || partIndex === parts.length - 1;
+            // Title-edge tokens force only the compound edges; small words stay lower in the middle
+            return titleCaseHeadingWord(part, force && isEdgePart);
+          })
+          .join("-");
+      }
+      return titleCaseHeadingWord(token, force);
+    })
+    .join("");
+}
+
 /** Strip HTML comments such as <!-- IMPLEMENTATION: ... --> */
 function stripHtmlComments(text) {
   return text.replace(/<!--[\s\S]*?-->/g, "").trim();
@@ -2035,14 +2124,16 @@ function mergeMatchedSections(matches, { promoteHeadings = true } = {}) {
       !hasOwnH3 &&
       body.length > 60
     ) {
-      chunks.push(`### ${heading}\n\n${body}`);
+      chunks.push(`### ${toHeadingTitleCase(heading)}\n\n${body}`);
     } else {
       chunks.push(body);
     }
   }
 
   return {
-    heading: headingSource.heading || usable[0].heading,
+    heading: toHeadingTitleCase(
+      headingSource.heading || usable[0].heading
+    ),
     body: chunks.join("\n\n"),
   };
 }
@@ -2090,7 +2181,9 @@ export function parseCityMd(relativePath) {
   const sections = h2Splits.slice(1).map((sec) => {
     const nl = sec.indexOf("\n");
     return {
-      heading: (nl === -1 ? sec : sec.slice(0, nl)).trim(),
+      heading: toHeadingTitleCase(
+        (nl === -1 ? sec : sec.slice(0, nl)).trim()
+      ),
       body: nl === -1 ? "" : sec.slice(nl + 1).trim(),
     };
   });
