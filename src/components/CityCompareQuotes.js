@@ -46,11 +46,17 @@ const ICONS = {
   ),
 };
 
-export default function CityCompareQuotes({ section, cityImage, carImage }) {
+export default function CityCompareQuotes({ section, cityImage, city }) {
   if (!section) return null;
-  const headerImage = cityImage || "/SLS-AMG.webp";
-  // Brand car from model cards on this page (X5, XF, Discovery, etc.)
-  const brandCarImage = carImage || null;
+
+  // Aberdeen only: composite test.webp. All other cities: city header photo, no car overlay.
+  const isAberdeen = /aberdeen/i.test(String(city || cityImage || ""));
+  const headerImage = isAberdeen
+    ? "/test.webp"
+    : cityImage || "/SLS-AMG.webp";
+  const photoImgClass = isAberdeen
+    ? "city-s9__photo-img city-s9__photo-img--aberdeen"
+    : "city-s9__photo-img";
 
   const {
     headingLead,
@@ -109,23 +115,11 @@ export default function CityCompareQuotes({ section, cityImage, carImage }) {
               src={headerImage}
               alt=""
               fill
-              sizes="(max-width: 900px) 70vw, 720px"
+              sizes="(max-width: 900px) 100vw, 1200px"
               quality={100}
-              className="city-s9__photo-img"
+              unoptimized={isAberdeen}
+              className={photoImgClass}
             />
-            {brandCarImage ? (
-              <div className="city-s9__car">
-                <Image
-                  src={brandCarImage}
-                  alt=""
-                  width={480}
-                  height={240}
-                  sizes="(max-width: 900px) 48vw, 300px"
-                  quality={95}
-                  className="city-s9__car-img"
-                />
-              </div>
-            ) : null}
           </div>
         </div>
 

@@ -99,7 +99,7 @@ export default function CityModelsAndPrices({ modelsSection, pricesSection }) {
                             alt={displayTitle}
                             width={320}
                             height={170}
-                            sizes="(max-width: 640px) 46vw, (max-width: 980px) 45vw, 30vw"
+                            sizes="(max-width: 640px) 46vw, (max-width: 980px) 45vw, 22vw"
                             className="model-card__img"
                           />
                         </div>
@@ -115,7 +115,7 @@ export default function CityModelsAndPrices({ modelsSection, pricesSection }) {
                             alt={displayTitle}
                             width={320}
                             height={170}
-                            sizes="(max-width: 640px) 46vw, (max-width: 980px) 45vw, 30vw"
+                            sizes="(max-width: 640px) 46vw, (max-width: 980px) 45vw, 22vw"
                             className="model-card__img"
                           />
                         </div>
@@ -160,9 +160,12 @@ export default function CityModelsAndPrices({ modelsSection, pricesSection }) {
                   {pricesSection.headingLead || pricesSection.heading}
                 </span>
                 {pricesSection.headingAccent ? (
-                  <span className="city-prices__title-accent">
-                    {pricesSection.headingAccent}
-                  </span>
+                  <>
+                    {" "}
+                    <span className="city-prices__title-accent">
+                      {pricesSection.headingAccent}
+                    </span>
+                  </>
                 ) : null}
               </h2>
               {pricesSection.intro.map((p, idx) => (

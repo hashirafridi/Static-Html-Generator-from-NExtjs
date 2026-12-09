@@ -893,14 +893,27 @@ img {
 }
 
 .city-models__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.95rem;
+  --model-card-gap: 0.75rem;
+  --model-card-cols: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--model-card-gap);
   align-items: start;
+  justify-content: center; /* < 4 cards (or leftover row) stays centered */
 }
 
 .model-card {
   position: relative;
+  box-sizing: border-box;
+  flex: 0 0
+    calc(
+      (100% - (var(--model-card-cols) - 1) * var(--model-card-gap)) /
+        var(--model-card-cols)
+    );
+  max-width: calc(
+    (100% - (var(--model-card-cols) - 1) * var(--model-card-gap)) /
+      var(--model-card-cols)
+  );
   background: var(--ef-white);
   border: 1px solid #e1e9f4;
   border-radius: 10px;
@@ -938,6 +951,7 @@ img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: left center;
 }
 
 .model-card__footer {
@@ -1032,10 +1046,11 @@ img {
   font-weight: 800;
   color: #ffffff;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .city-prices__title-accent {
-  display: block;
+  display: inline;
   color: #8cc8ff;
 }
 
@@ -1152,8 +1167,12 @@ img {
 
 @media (max-width: 900px) {
   .city-models__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.7rem;
+    --model-card-gap: 0.7rem;
+    --model-card-cols: 2;
+  }
+
+  .city-prices__title {
+    white-space: normal;
   }
 }
 
@@ -1172,7 +1191,7 @@ img {
   }
 
   .city-models__grid {
-    gap: 0.55rem;
+    --model-card-gap: 0.55rem;
   }
 
   .model-card__media {
@@ -3737,28 +3756,34 @@ img {
   pointer-events: none;
   z-index: 1;
   overflow: hidden;
+  /* Soft blend into copy — keep it narrow so the car isn't washed out */
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.7) 5%,
-    #000 14%
+    #000 8%
   );
   mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(0, 0, 0, 0.7) 5%,
-    #000 14%
+    #000 8%
   );
 }
 
 .city-s9__photo-img {
   object-fit: cover;
-  /* Slightly wider framing than the old 55%/40% crop (reads more zoomed-out) */
-  object-position: 48% 42%;
-  /* Keep city photo sharp — no blur filters on the bg */
+  object-position: 50% 42%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   filter: none;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
+}
+
+/* Aberdeen composite banner: subject sits on the right of the wide asset */
+.city-s9__photo-img--aberdeen {
+  object-fit: cover !important;
+  object-position: right center !important;
 }
 
 .city-s9__car {
@@ -5063,7 +5088,7 @@ img {
 
 /* PDF responsive: readable body, 44px touch targets, no 320px overflow */
 @media (max-width: 640px) {
-  body {
+body {
     font-size: 16px;
   }
 
