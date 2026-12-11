@@ -1,5 +1,5 @@
 import { Outfit, Source_Sans_3 } from "next/font/google";
-import Script from "next/script";
+import QuoteShell from "../components/QuoteShell";
 import SiteFooter from "../components/SiteFooter";
 import "./globals.css";
 
@@ -34,10 +34,10 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        {children}
-        <SiteFooter />
-        {/* Same VRM lookup + /form/form redirect as index.html hero */}
-        <Script src="/asset/hero-logic.v2.js" strategy="afterInteractive" />
+        <QuoteShell>
+          {children}
+          <SiteFooter />
+        </QuoteShell>
       </body>
     </html>
   );

@@ -1,15 +1,22 @@
 import Image from "next/image";
 import { parseInlineMarkdown } from "../lib/parseCityMd";
 import IntroSeeMore from "./IntroSeeMore";
+import OpenQuoteButton from "./OpenQuoteButton";
 
 function RichText({ text }) {
   const segments = parseInlineMarkdown(text);
   return segments.map((seg, i) => {
     if (seg.type === "link") {
+      // TEMP: redirects disabled — popup form later
+      // return (
+      //   <a key={i} href={seg.href} className="ef-inline-link">
+      //     {seg.label}
+      //   </a>
+      // );
       return (
-        <a key={i} href={seg.href} className="ef-inline-link">
+        <span key={i} className="ef-inline-link">
           {seg.label}
-        </a>
+        </span>
       );
     }
     if (seg.type === "strong") {
@@ -63,7 +70,7 @@ function defaultCta(icon) {
   return { label: "Learn about used engines", href: "https://enginefinders.co.uk/used-engines" };
 }
 
-export default function CityConditionChoice({ section }) {
+export default function CityConditionChoice({ section, brand }) {
   if (!section) return null;
 
   const {
@@ -139,9 +146,13 @@ export default function CityConditionChoice({ section }) {
                     ))}
                   </div>
                   {cta && (
-                    <a href={cta.href} className="condition-card__link">
+                    <OpenQuoteButton
+                      as="span"
+                      className="condition-card__link"
+                      brand={brand}
+                    >
                       {cta.label} <span aria-hidden="true">›</span>
-                    </a>
+                    </OpenQuoteButton>
                   )}
                 </article>
               );

@@ -7,10 +7,16 @@ function RichText({ text }) {
   const segments = parseInlineMarkdown(text);
   return segments.map((seg, i) => {
     if (seg.type === "link") {
+      // TEMP: redirects disabled — popup form later
+      // return (
+      //   <a key={i} href={seg.href} className="ef-inline-link">
+      //     {seg.label}
+      //   </a>
+      // );
       return (
-        <a key={i} href={seg.href} className="ef-inline-link">
+        <span key={i} className="ef-inline-link">
           {seg.label}
-        </a>
+        </span>
       );
     }
     if (seg.type === "strong") {

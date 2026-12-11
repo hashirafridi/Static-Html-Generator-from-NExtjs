@@ -11,6 +11,7 @@ import CityCompareQuotes from "../../components/CityCompareQuotes";
 import CityGuides from "../../components/CityGuides";
 import CityRequestQuote from "../../components/CityRequestQuote";
 import CityFaq from "../../components/CityFaq";
+import QuoteBrandSync from "../../components/QuoteBrandSync";
 import {
   cityPageMetadata,
   listCitySlugs,
@@ -38,29 +39,39 @@ export default async function CityPage({ params }) {
 
   return (
     <main>
+      <QuoteBrandSync brand={data.brand} />
       <CityHero data={data} />
       <CityModelsAndPrices
         modelsSection={data.modelsSection}
         pricesSection={data.pricesSection}
+        brand={data.brand}
       />
-      <CityConditionChoice section={data.conditionSection} />
+      <CityConditionChoice section={data.conditionSection} brand={data.brand} />
       <CityRebuildWorks section={data.rebuildSection} />
-      <CityCostGuide section={data.costSection} />
-      <CityCompatibility section={data.compatibilitySection} />
+      <CityCostGuide section={data.costSection} brand={data.brand} />
+      <CityCompatibility section={data.compatibilitySection} brand={data.brand} />
       <CityDeliveryFitting
         section={data.deliverySection}
         cityImage={data.cityImage}
+        city={data.city}
+        brand={data.brand}
       />
       <CityBeforeReplace section={data.beforeReplaceSection} />
       <CityCompareQuotes
         section={data.compareQuotesSection}
         cityImage={data.cityImage}
         city={data.city}
+        brand={data.brand}
       />
-      <CityGuides section={data.guidesSection} cityImage={data.cityImage} />
+      <CityGuides
+        section={data.guidesSection}
+        cityImage={data.cityImage}
+        brand={data.brand}
+      />
       <CityRequestQuote
         section={data.requestQuoteSection}
         cityImage={data.cityImage}
+        brand={data.brand}
       />
       <CityFaq section={data.faqSection} />
     </main>

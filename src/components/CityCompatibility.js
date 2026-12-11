@@ -1,14 +1,21 @@
 import Image from "next/image";
 import { parseInlineMarkdown } from "../lib/parseCityMd";
+import OpenQuoteButton from "./OpenQuoteButton";
 
 function RichText({ text }) {
   const segments = parseInlineMarkdown(text);
   return segments.map((seg, i) => {
     if (seg.type === "link") {
+      // TEMP: redirects disabled — popup form later
+      // return (
+      //   <a key={i} href={seg.href} className="ef-inline-link">
+      //     {seg.label}
+      //   </a>
+      // );
       return (
-        <a key={i} href={seg.href} className="ef-inline-link">
+        <span key={i} className="ef-inline-link">
           {seg.label}
-        </a>
+        </span>
       );
     }
     if (seg.type === "strong") {
@@ -128,7 +135,7 @@ function CompatCard({ card }) {
   );
 }
 
-export default function CityCompatibility({ section }) {
+export default function CityCompatibility({ section, brand }) {
   if (!section) return null;
 
   const {
@@ -219,10 +226,10 @@ export default function CityCompatibility({ section }) {
             ) : null}
           </div>
 
-          <a href={cta?.href || "#engine-quote"} className="city-s6__cta">
+          <OpenQuoteButton className="city-s6__cta" brand={brand}>
             {formatCtaLabel(cta?.label) || "Request Engine Quotes"}{" "}
             <span aria-hidden="true">›</span>
-          </a>
+          </OpenQuoteButton>
         </footer>
       </div>
     </section>

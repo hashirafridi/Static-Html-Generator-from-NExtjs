@@ -1,14 +1,21 @@
 import Image from "next/image";
 import { parseInlineMarkdown } from "../lib/parseCityMd";
+import OpenQuoteButton from "./OpenQuoteButton";
 
 function RichText({ text }) {
   const segments = parseInlineMarkdown(text);
   return segments.map((seg, i) => {
     if (seg.type === "link") {
+      // TEMP: redirects disabled — popup form later
+      // return (
+      //   <a key={i} href={seg.href} className="ef-inline-link">
+      //     {seg.label}
+      //   </a>
+      // );
       return (
-        <a key={i} href={seg.href} className="ef-inline-link">
+        <span key={i} className="ef-inline-link">
           {seg.label}
-        </a>
+        </span>
       );
     }
     if (seg.type === "strong") {
@@ -18,7 +25,7 @@ function RichText({ text }) {
   });
 }
 
-export default function CityGuides({ section, cityImage }) {
+export default function CityGuides({ section, cityImage, brand }) {
   if (!section) return null;
 
   const {
@@ -85,7 +92,14 @@ export default function CityGuides({ section, cityImage }) {
             className={`city-s10__cards city-s10__cards--${Math.min(cards.length, 3)}`}
           >
             {cards.map((card) => (
-              <article key={card.href} className="guide-card">
+              <OpenQuoteButton
+                key={card.href || card.title}
+                as="article"
+                className="guide-card"
+                brand={brand}
+                image={card.image}
+                vehicleLabel={brand}
+              >
                 <span className="guide-card__stripe" aria-hidden="true" />
                 <div className="guide-card__media">
                   <Image
@@ -102,17 +116,8 @@ export default function CityGuides({ section, cityImage }) {
                   {card.blurb ? (
                     <p className="guide-card__blurb">{card.blurb}</p>
                   ) : null}
-                  <a
-                    href={card.href}
-                    className="guide-card__cta"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {card.ctaLabel || "Read the Guide"}{" "}
-                    <span aria-hidden="true">›</span>
-                  </a>
                 </div>
-              </article>
+              </OpenQuoteButton>
             ))}
           </div>
         )}

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useQuotePopup } from "./QuotePopupContext";
 
 const SERVICE_ICONS = {
   used: (
@@ -59,14 +60,20 @@ function UkFlag() {
   );
 }
 
-/** IDs must match asset/hero-logic.v2.js (same as index.html hero). */
 const VRM_CONTROL_IDS = {
-  primary: { input: "vehicle-input", button: "fetch-button" },
-  mobile: { input: "vehicle-input2", button: "fetch-button2" },
+  primary: { input: "vehicle-input" },
+  mobile: { input: "vehicle-input2" },
 };
 
-function QuoteForm({ variant = "primary" }) {
+function QuoteForm({ variant = "primary", brand }) {
   const ids = VRM_CONTROL_IDS[variant] || VRM_CONTROL_IDS.primary;
+  const { openQuote } = useQuotePopup();
+
+  const openFromHero = () => {
+    const input = document.getElementById(ids.input);
+    const vrm = (input?.value || "").trim().toUpperCase();
+    openQuote({ brand, vrm });
+  };
 
   return (
     <div className="quote-box__form">
@@ -89,9 +96,15 @@ function QuoteForm({ variant = "primary" }) {
           spellCheck={false}
           inputMode="text"
           autoCapitalize="characters"
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              openFromHero();
+            }
+          }}
         />
       </div>
-      <button type="button" id={ids.button} className="quote-box__cta">
+      <button type="button" className="quote-box__cta" onClick={openFromHero}>
         Get Free Quote <span aria-hidden="true">›</span>
       </button>
     </div>
@@ -279,7 +292,7 @@ export default function CityHero({ data }) {
                 <p className="quote-box__sub">
                   To Find The Best Supplier Near You
                 </p>
-                <QuoteForm variant="primary" />
+                <QuoteForm variant="primary" brand={data.brand} />
               </div>
               <TrustBadges />
             </aside>
@@ -335,7 +348,7 @@ export default function CityHero({ data }) {
                 To Find The Best Supplier Near You
               </p>
             </div>
-            <QuoteForm variant="mobile" />
+            <QuoteForm variant="mobile" brand={data.brand} />
             <TrustBadges stacked />
           </aside>
 

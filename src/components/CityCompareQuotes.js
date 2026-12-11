@@ -1,14 +1,21 @@
 import Image from "next/image";
 import { parseInlineMarkdown } from "../lib/parseCityMd";
+import OpenQuoteButton from "./OpenQuoteButton";
 
 function RichText({ text }) {
   const segments = parseInlineMarkdown(text);
   return segments.map((seg, i) => {
     if (seg.type === "link") {
+      // TEMP: redirects disabled — popup form later
+      // return (
+      //   <a key={i} href={seg.href} className="ef-inline-link">
+      //     {seg.label}
+      //   </a>
+      // );
       return (
-        <a key={i} href={seg.href} className="ef-inline-link">
+        <span key={i} className="ef-inline-link">
           {seg.label}
-        </a>
+        </span>
       );
     }
     if (seg.type === "strong") {
@@ -46,7 +53,12 @@ const ICONS = {
   ),
 };
 
-export default function CityCompareQuotes({ section, cityImage, city }) {
+export default function CityCompareQuotes({
+  section,
+  cityImage,
+  city,
+  brand,
+}) {
   if (!section) return null;
 
   // Aberdeen only: composite test.webp. All other cities: city header photo, no car overlay.
@@ -76,7 +88,8 @@ export default function CityCompareQuotes({ section, cityImage, city }) {
           { label: "Confirm supply, fitting and warranty", icon: "shield" },
         ];
 
-  const ctaHref = cta?.href || "https://enginefinders.co.uk/about-us";
+  // TEMP: redirects disabled — popup form later
+  // const ctaHref = cta?.href || "https://enginefinders.co.uk/about-us";
   const ctaLabel = cta?.label || "About Engine Finders";
 
   return (
@@ -134,14 +147,9 @@ export default function CityCompareQuotes({ section, cityImage, city }) {
               </li>
             ))}
           </ul>
-          <a
-            href={ctaHref}
-            className="city-s9__cta"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <OpenQuoteButton className="city-s9__cta" brand={brand}>
             {ctaLabel} <span aria-hidden="true">›</span>
-          </a>
+          </OpenQuoteButton>
         </div>
       </div>
     </section>

@@ -1,14 +1,29 @@
 import Image from "next/image";
 import { parseInlineMarkdown } from "../lib/parseCityMd";
+import OpenQuoteButton from "./OpenQuoteButton";
+
+function modelLabel(title) {
+  return String(title || "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\breplacement engines?\b/gi, "")
+    .replace(/\bengines?\b/gi, "")
+    .trim();
+}
 
 function RichText({ text }) {
   const segments = parseInlineMarkdown(text);
   return segments.map((seg, i) => {
     if (seg.type === "link") {
+      // TEMP: redirects disabled — popup form later
+      // return (
+      //   <a key={i} href={seg.href} className="ef-inline-link">
+      //     {seg.label}
+      //   </a>
+      // );
       return (
-        <a key={i} href={seg.href} className="ef-inline-link">
+        <span key={i} className="ef-inline-link">
           {seg.label}
-        </a>
+        </span>
       );
     }
     if (seg.type === "strong") {
@@ -45,7 +60,11 @@ function MobilePriceCard({ row, index }) {
   );
 }
 
-export default function CityModelsAndPrices({ modelsSection, pricesSection }) {
+export default function CityModelsAndPrices({
+  modelsSection,
+  pricesSection,
+  brand,
+}) {
   const mobileInitial = pricesSection ? pricesSection.rows.slice(0, 4) : [];
   const mobileRest = pricesSection ? pricesSection.rows.slice(4) : [];
 
@@ -82,48 +101,32 @@ export default function CityModelsAndPrices({ modelsSection, pricesSection }) {
                 const displayTitle = String(card.title || "")
                   .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
                   .trim();
-                const href = card.href || null;
+                const short = modelLabel(displayTitle);
 
                 return (
                   <article key={card.title} className="model-card">
-                    {href ? (
-                      <a
-                        href={href}
-                        className="model-card__link"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <div className="model-card__media">
-                          <Image
-                            src={card.image || "/models-images/bmw-3-series.webp"}
-                            alt={displayTitle}
-                            width={320}
-                            height={170}
-                            sizes="(max-width: 640px) 46vw, (max-width: 980px) 45vw, 22vw"
-                            className="model-card__img"
-                          />
-                        </div>
-                        <div className="model-card__footer">
-                          <h3 className="model-card__title">{displayTitle}</h3>
-                        </div>
-                      </a>
-                    ) : (
-                      <>
-                        <div className="model-card__media">
-                          <Image
-                            src={card.image || "/models-images/bmw-3-series.webp"}
-                            alt={displayTitle}
-                            width={320}
-                            height={170}
-                            sizes="(max-width: 640px) 46vw, (max-width: 980px) 45vw, 22vw"
-                            className="model-card__img"
-                          />
-                        </div>
-                        <div className="model-card__footer">
-                          <h3 className="model-card__title">{displayTitle}</h3>
-                        </div>
-                      </>
-                    )}
+                    <OpenQuoteButton
+                      as="div"
+                      className="model-card__link"
+                      brand={brand}
+                      model={short}
+                      vehicleLabel={brand ? `${brand} ${short}` : short}
+                      image={card.image}
+                    >
+                      <div className="model-card__media">
+                        <Image
+                          src={card.image || "/models-images/bmw-3-series.webp"}
+                          alt={displayTitle}
+                          width={320}
+                          height={170}
+                          sizes="(max-width: 640px) 46vw, (max-width: 980px) 45vw, 30vw"
+                          className="model-card__img"
+                        />
+                      </div>
+                      <div className="model-card__footer">
+                        <h3 className="model-card__title">{displayTitle}</h3>
+                      </div>
+                    </OpenQuoteButton>
 
                     {card.paragraphs.length > 0 && (
                       <details className="model-card__details">
@@ -251,12 +254,13 @@ export default function CityModelsAndPrices({ modelsSection, pricesSection }) {
                   </p>
                 ))}
                 {pricesSection.cta && (
-                  <a
-                    href={pricesSection.cta.href}
+                  <OpenQuoteButton
                     className="city-prices__cta"
+                    brand={brand}
                   >
-                    {pricesSection.cta.label} <span aria-hidden="true">›</span>
-                  </a>
+                    {pricesSection.cta.label}{" "}
+                    <span aria-hidden="true">›</span>
+                  </OpenQuoteButton>
                 )}
               </footer>
             )}

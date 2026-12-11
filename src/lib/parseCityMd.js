@@ -2430,6 +2430,7 @@ export function parseCityMd(relativePath) {
 
   return {
     slug,
+    brand: brandFromSlug,
     h1,
     titleBeforeCity,
     city,

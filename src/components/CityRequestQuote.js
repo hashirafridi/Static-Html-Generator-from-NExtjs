@@ -1,14 +1,21 @@
 import Image from "next/image";
 import { parseInlineMarkdown } from "../lib/parseCityMd";
+import OpenQuoteButton from "./OpenQuoteButton";
 
 function RichText({ text }) {
   const segments = parseInlineMarkdown(text);
   return segments.map((seg, i) => {
     if (seg.type === "link") {
+      // TEMP: redirects disabled — popup form later
+      // return (
+      //   <a key={i} href={seg.href} className="ef-inline-link">
+      //     {seg.label}
+      //   </a>
+      // );
       return (
-        <a key={i} href={seg.href} className="ef-inline-link">
+        <span key={i} className="ef-inline-link">
           {seg.label}
-        </a>
+        </span>
       );
     }
     if (seg.type === "strong") {
@@ -60,7 +67,11 @@ const ICONS = {
   ),
 };
 
-export default function CityRequestQuote({ section, cityImage }) {
+export default function CityRequestQuote({
+  section,
+  cityImage,
+  brand: pageBrand,
+}) {
   if (!section) return null;
 
   const {
@@ -68,11 +79,12 @@ export default function CityRequestQuote({ section, cityImage }) {
     headingAccent,
     intro,
     steps = [],
-    brand,
+    brand: sectionBrand,
     city,
     models = [],
     engineOptions = [],
   } = section;
+  const brand = pageBrand || sectionBrand;
   const headerImage = cityImage || "/SLS-AMG.webp";
 
   const postcodePlaceholder = city
@@ -252,9 +264,9 @@ export default function CityRequestQuote({ section, cityImage }) {
                 </select>
               </div>
 
-              <button type="submit" className="city-s11__cta">
+              <OpenQuoteButton className="city-s11__cta" brand={brand}>
                 Get Your Engine Quote <span aria-hidden="true">›</span>
-              </button>
+              </OpenQuoteButton>
             </form>
           </aside>
         </div>
