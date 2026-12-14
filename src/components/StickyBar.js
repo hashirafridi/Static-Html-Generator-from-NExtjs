@@ -95,15 +95,6 @@ export default function StickyBar() {
           >
             <i className="fa-brands fa-whatsapp" aria-hidden="true" />
           </a>
-          <button
-            type="button"
-            className="ef-sticky__menu"
-            aria-label="Open menu"
-          >
-            <span />
-            <span />
-            <span />
-          </button>
         </div>
       </div>
     </header>

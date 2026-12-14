@@ -35,8 +35,8 @@ function IconUser() {
 function IconMail() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <path d="M4 4h16v16H4z" strokeLinejoin="round" />
-      <path d="M4 7l8 6 8-6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" strokeLinejoin="round" />
+      <path d="M22 6l-10 7L2 6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -58,27 +58,11 @@ function IconPin() {
   );
 }
 
-function IconChat() {
+function IconCar() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <path d="M21 11.5a8.4 8.4 0 01-1.2 4.3A8.5 8.5 0 013.6 18L3 21l3.2-.7A8.5 8.5 0 1121 11.5z" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function IconLock() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <rect x="5" y="11" width="14" height="10" rx="2" />
-      <path d="M8 11V8a4 4 0 018 0v3" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function IconEngine() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M3 13l2-5a2 2 0 011.8-1.2h10.4A2 2 0 0119 8l2 5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M3 13h18v5a1 1 0 01-1 1h-1a2 2 0 01-4 0H9a2 2 0 01-4 0H4a1 1 0 01-1-1v-5z" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -88,6 +72,14 @@ function IconCalendar() {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
       <rect x="3" y="5" width="18" height="16" rx="2" />
       <path d="M8 3v4M16 3v4M3 10h18" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function IconEngine() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -124,6 +116,8 @@ export default function QuotePopup() {
     closeQuote,
     brand,
     model,
+    vehicleLabel,
+    image,
     vrm: initialVrm,
     updateVehicle,
   } = useQuotePopup();
@@ -133,7 +127,6 @@ export default function QuotePopup() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [postcode, setPostcode] = useState("");
-  const [remarks, setRemarks] = useState("");
   const [vrm, setVrm] = useState("");
   const [lookupBusy, setLookupBusy] = useState(false);
   const [lookupError, setLookupError] = useState("");
@@ -221,7 +214,6 @@ export default function QuotePopup() {
     setEmail("");
     setPhone("");
     setPostcode("");
-    setRemarks("");
     resetLookupUi(initialVrm || "");
     document.body.style.overflow = "hidden";
     return () => {
@@ -234,8 +226,8 @@ export default function QuotePopup() {
     if (!open || !initialVrm) return;
     let cancelled = false;
     (async () => {
-      const ok = await runLookup(initialVrm, { silentEmpty: true });
-      if (cancelled && !ok) return;
+      await runLookup(initialVrm, { silentEmpty: true });
+      if (cancelled) return;
     })();
     return () => {
       cancelled = true;
@@ -254,6 +246,12 @@ export default function QuotePopup() {
 
   if (!open) return null;
 
+  const highlight =
+    (fetched && details?.label) || vehicleLabel || brand || "your vehicle";
+  const showCar = fetched;
+  const carSrc =
+    details?.image || image || brandFallbackModelImage(brand);
+
   function onSubmit(e) {
     e.preventDefault();
     // Submit wiring later
@@ -268,232 +266,242 @@ export default function QuotePopup() {
         onClick={closeQuote}
       />
       <div
-        className="ef-popup__dialog"
+        className={`ef-popup__dialog${showCar ? " ef-popup__dialog--car" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={`${formId}-title`}
       >
         <header className="ef-popup__head">
-          <button
-            type="button"
-            className="ef-popup__close"
-            aria-label="Close"
-            onClick={closeQuote}
-          >
-            ×
-          </button>
-          <h2 id={`${formId}-title`} className="ef-popup__title">
-            Get My Vehicle <span className="ef-popup__accent">Information</span>
-          </h2>
-          <p className="ef-popup__sub">
-            Enter your vehicle registration to find best replacement engine
-            quote.
-          </p>
+          <div className="ef-popup__head-top">
+            <img
+              className="ef-popup__logo"
+              src="/asset/img/logo.png"
+              alt="Engine Finders"
+              width={140}
+              height={34}
+            />
+            <button
+              type="button"
+              className="ef-popup__close"
+              aria-label="Close"
+              onClick={closeQuote}
+            >
+              ×
+            </button>
+          </div>
+
+          <div className="ef-popup__head-body">
+            <div className="ef-popup__copy">
+              <h2 id={`${formId}-title`} className="ef-popup__title">
+                Looking for a{" "}
+                <span className="ef-popup__accent">{highlight}</span> engine?
+              </h2>
+              <p className="ef-popup__sub">
+                Get a free, no-obligation quote for a replacement {highlight}{" "}
+                engine.
+              </p>
+            </div>
+
+            {showCar ? (
+              <div className="ef-popup__car">
+                <img
+                  src={carSrc}
+                  alt={highlight}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = brandFallbackModelImage(brand);
+                  }}
+                />
+              </div>
+            ) : null}
+          </div>
         </header>
 
         <form className="ef-popup__form" onSubmit={onSubmit}>
-          {!fetched ? (
-            <div className="ef-popup__vrm-stage">
-              <div className="ef-popup__plate">
-                <span className="ef-popup__flag" aria-hidden="true">
-                  <UkFlag />
-                  <span>UK</span>
-                </span>
-                <input
-                  type="text"
-                  name="vrm"
-                  className="vehicle-inp"
-                  placeholder="REG HERE"
-                  autoComplete="off"
-                  maxLength={8}
-                  spellCheck={false}
-                  inputMode="text"
-                  autoCapitalize="characters"
-                  value={vrm}
-                  onChange={(e) => setVrm(e.target.value.toUpperCase())}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                      runLookup(vrm);
-                    }
-                  }}
-                />
-              </div>
-              <button
-                type="button"
-                className="ef-popup__instant"
-                onClick={() => runLookup(vrm)}
-                disabled={lookupBusy}
-              >
-                {lookupBusy ? "Finding…" : "Get Instant Quote"}{" "}
-                <span aria-hidden="true">→</span>
-              </button>
-              {lookupError ? (
-                <p className="ef-popup__error" role="alert">
-                  {lookupError}
-                </p>
-              ) : null}
-            </div>
-          ) : (
-            <div className="ef-popup__vehicle">
-              <div className="ef-popup__vehicle-media">
-                <img
-                  src={
-                    details?.image ||
-                    brandFallbackModelImage(details?.make || brand)
-                  }
-                  alt={details?.label || "Vehicle"}
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = brandFallbackModelImage(
-                      details?.make || brand
-                    );
-                  }}
-                />
-              </div>
-              <div className="ef-popup__vehicle-body">
-                <div className="ef-popup__mini-plate" aria-hidden="true">
-                  <span className="ef-popup__mini-flag">
-                    <UkFlag />
-                    <span>UK</span>
+          <label className="ef-popup__field">
+            <span className="ef-popup__icon" aria-hidden="true">
+              <IconUser />
+            </span>
+            <input
+              type="text"
+              name="name"
+              required
+              placeholder="Full Name*"
+              autoComplete="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          </label>
+
+          <label className="ef-popup__field">
+            <span className="ef-popup__icon" aria-hidden="true">
+              <IconMail />
+            </span>
+            <input
+              type="email"
+              name="email"
+              required
+              placeholder="Email Address*"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </label>
+
+          <label className="ef-popup__field">
+            <span className="ef-popup__icon" aria-hidden="true">
+              <IconPhone />
+            </span>
+            <input
+              type="tel"
+              name="phone"
+              required
+              placeholder="Phone Number (WhatsApp)*"
+              autoComplete="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+            />
+            <span className="ef-popup__wa" aria-hidden="true">
+              <i className="fa-brands fa-whatsapp" />
+            </span>
+          </label>
+
+          <label className="ef-popup__field">
+            <span className="ef-popup__icon" aria-hidden="true">
+              <IconPin />
+            </span>
+            <input
+              type="text"
+              name="postcode"
+              required
+              placeholder="UK Postcode*"
+              autoComplete="postal-code"
+              value={postcode}
+              onChange={(e) => setPostcode(e.target.value)}
+            />
+          </label>
+
+          <div className="ef-popup__vrm-box">
+            {!fetched ? (
+              <>
+                <div className="ef-popup__vrm-head">
+                  <span className="ef-popup__vrm-icon" aria-hidden="true">
+                    <IconCar />
                   </span>
-                  <span className="ef-popup__mini-reg">
-                    {formatPlate(details?.vrm || vrm)}
-                  </span>
+                  <div>
+                    <p className="ef-popup__vrm-title">
+                      Vehicle Registration (Optional)
+                    </p>
+                    <p className="ef-popup__vrm-note">
+                      Enter your registration to find your vehicle details.
+                    </p>
+                  </div>
                 </div>
-                <p className="ef-popup__vehicle-name">
-                  {details?.label || "Vehicle found"}
-                </p>
-                <dl className="ef-popup__specs">
-                  <div>
-                    <dt>
-                      <IconCalendar /> Year
-                    </dt>
-                    <dd>{details?.year || "—"}</dd>
+
+                <div className="ef-popup__vrm-row">
+                  <div className="ef-popup__plate">
+                    <span className="ef-popup__flag" aria-hidden="true">
+                      <UkFlag />
+                      <span>UK</span>
+                    </span>
+                    <input
+                      type="text"
+                      name="vrm"
+                      className="vehicle-inp"
+                      placeholder="REG HERE"
+                      autoComplete="off"
+                      maxLength={8}
+                      spellCheck={false}
+                      inputMode="text"
+                      autoCapitalize="characters"
+                      value={vrm}
+                      onChange={(e) => setVrm(e.target.value.toUpperCase())}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          runLookup(vrm);
+                        }
+                      }}
+                    />
                   </div>
-                  <div>
-                    <dt>
-                      <IconEngine /> Engine
-                    </dt>
-                    <dd>{details?.engine || "—"}</dd>
+                </div>
+                {lookupBusy ? (
+                  <p className="ef-popup__vrm-note">Finding vehicle…</p>
+                ) : null}
+                {lookupError ? (
+                  <p className="ef-popup__error" role="alert">
+                    {lookupError}
+                  </p>
+                ) : null}
+              </>
+            ) : (
+              <div className="ef-popup__vehicle">
+                <div className="ef-popup__vehicle-media">
+                  <img
+                    src={carSrc}
+                    alt={details?.label || "Vehicle"}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = brandFallbackModelImage(
+                        details?.make || brand
+                      );
+                    }}
+                  />
+                </div>
+                <div className="ef-popup__vehicle-body">
+                  <div className="ef-popup__mini-plate" aria-hidden="true">
+                    <span className="ef-popup__mini-flag">
+                      <UkFlag />
+                      <span>GB</span>
+                    </span>
+                    <span className="ef-popup__mini-reg">
+                      {formatPlate(details?.vrm || vrm)}
+                    </span>
                   </div>
-                  <div>
-                    <dt>
-                      <IconFuel /> Fuel
-                    </dt>
-                    <dd>{details?.fuel || "—"}</dd>
-                  </div>
-                  <div>
-                    <dt>
-                      <IconColour /> Colour
-                    </dt>
-                    <dd>{details?.colour || "—"}</dd>
-                  </div>
-                </dl>
-                <button
-                  type="button"
-                  className="ef-popup__change"
-                  onClick={() => resetLookupUi(details?.vrm || vrm)}
-                >
-                  Change registration
-                </button>
+                  <p className="ef-popup__vehicle-name">
+                    {details?.label || "Vehicle found"}
+                  </p>
+                  <dl className="ef-popup__specs">
+                    <div>
+                      <dt>
+                        <IconCalendar /> Year
+                      </dt>
+                      <dd>{details?.year || "—"}</dd>
+                    </div>
+                    <div>
+                      <dt>
+                        <IconEngine /> Engine
+                      </dt>
+                      <dd>{details?.engine || "—"}</dd>
+                    </div>
+                    <div>
+                      <dt>
+                        <IconFuel /> Fuel
+                      </dt>
+                      <dd>{details?.fuel || "—"}</dd>
+                    </div>
+                    <div>
+                      <dt>
+                        <IconColour /> Colour
+                      </dt>
+                      <dd>{details?.colour || "—"}</dd>
+                    </div>
+                  </dl>
+                  <button
+                    type="button"
+                    className="ef-popup__change"
+                    onClick={() => resetLookupUi(details?.vrm || vrm)}
+                  >
+                    Change registration
+                  </button>
+                </div>
               </div>
-            </div>
-          )}
-
-          <div className="ef-popup__details">
-            <h3 className="ef-popup__details-title">Enter Your Details</h3>
-            <div className="ef-popup__grid">
-              <label className="ef-popup__field">
-                <span className="ef-popup__icon" aria-hidden="true">
-                  <IconUser />
-                </span>
-                <input
-                  type="text"
-                  name="name"
-                  required
-                  placeholder="John Smith"
-                  autoComplete="name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                />
-              </label>
-
-              <label className="ef-popup__field">
-                <span className="ef-popup__icon" aria-hidden="true">
-                  <IconMail />
-                </span>
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  placeholder="john@example.com"
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-              </label>
-
-              <label className="ef-popup__field">
-                <span className="ef-popup__icon" aria-hidden="true">
-                  <IconPhone />
-                </span>
-                <input
-                  type="tel"
-                  name="phone"
-                  required
-                  placeholder="07XXXXXXXXX"
-                  autoComplete="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                />
-              </label>
-
-              <label className="ef-popup__field">
-                <span className="ef-popup__icon" aria-hidden="true">
-                  <IconPin />
-                </span>
-                <input
-                  type="text"
-                  name="postcode"
-                  required
-                  placeholder="W12 9AB"
-                  autoComplete="postal-code"
-                  value={postcode}
-                  onChange={(e) => setPostcode(e.target.value)}
-                />
-              </label>
-            </div>
-
-            <label className="ef-popup__field ef-popup__field--area">
-              <span className="ef-popup__icon" aria-hidden="true">
-                <IconChat />
-              </span>
-              <textarea
-                name="remarks"
-                rows={3}
-                placeholder="Anything we should know."
-                value={remarks}
-                onChange={(e) => setRemarks(e.target.value)}
-              />
-            </label>
+            )}
           </div>
 
           <button type="submit" className="ef-popup__submit">
-            <span className="ef-popup__submit-icon" aria-hidden="true">
-              <IconEngine />
-            </span>
-            Get Your Free Replacement Engine Quote{" "}
-            <span aria-hidden="true">→</span>
+            Get My Free Quote <span aria-hidden="true">→</span>
           </button>
-
-          <p className="ef-popup__trust">
-            <span className="ef-popup__trust-icon" aria-hidden="true">
-              <IconLock />
-            </span>
-            Your details are secure, no spam — genuine quote from UK vetted
-            engine specialists only.
-          </p>
         </form>
       </div>
     </div>

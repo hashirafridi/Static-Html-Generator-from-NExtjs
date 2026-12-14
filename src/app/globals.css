@@ -194,30 +194,6 @@ body {
   font-size: 1.35rem;
 }
 
-.ef-sticky__menu {
-  appearance: none;
-  border: 1px solid #d5dbe5;
-  background: #f4f6f9;
-  border-radius: 8px;
-  width: 2.15rem;
-  height: 2.15rem;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.28rem;
-  cursor: pointer;
-  padding: 0;
-}
-
-.ef-sticky__menu span {
-  display: block;
-  width: 1rem;
-  height: 1.5px;
-  background: #6b7585;
-  border-radius: 1px;
-}
-
 @media (min-width: 900px) {
   :root {
     --ef-sticky-h: 4rem;
@@ -5532,7 +5508,7 @@ body {
   font-size: 0.9rem;
 }
 
-/* ——— Quote popup (2-state: REG first, vehicle card after fetch) ——— */
+/* ——— Quote popup (ref UI + 2-step VRM) ——— */
 .ef-popup {
   position: fixed;
   inset: 0;
@@ -5540,7 +5516,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.85rem;
+  padding: 0.75rem;
 }
 
 .ef-popup__backdrop {
@@ -5550,56 +5526,87 @@ body {
   padding: 0;
   margin: 0;
   cursor: pointer;
-  background: rgba(10, 22, 44, 0.55);
+  background: rgba(8, 24, 56, 0.52);
 }
 
 .ef-popup__dialog {
   position: relative;
   z-index: 1;
-  width: min(100%, 520px);
-  max-height: min(94vh, 920px);
+  width: min(100%, 480px);
+  max-height: min(94vh, 880px);
   overflow: auto;
   background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 24px 60px rgba(8, 20, 40, 0.35);
+  border-radius: 22px;
+  box-shadow: 0 28px 70px rgba(8, 20, 40, 0.32);
 }
 
 .ef-popup__head {
   position: relative;
-  background: linear-gradient(135deg, #0f3274 0%, #1a6fe8 100%);
+  background:
+    radial-gradient(ellipse 80% 60% at 85% 100%, rgba(126, 200, 255, 0.28), transparent 55%),
+    linear-gradient(145deg, #0b3d96 0%, #1565d8 48%, #1a7aef 100%);
   color: #ffffff;
-  padding: 1.15rem 1.15rem 1.05rem;
-  border-radius: 16px 16px 0 0;
-  text-align: center;
+  padding: 0.85rem 1rem 0;
+  border-radius: 22px 22px 0 0;
+  overflow: hidden;
+}
+
+.ef-popup__head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.ef-popup__logo {
+  height: 1.35rem;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
 }
 
 .ef-popup__close {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
   appearance: none;
   border: 0;
-  background: #1a6fe8;
-  color: #ffffff;
-  width: 1.85rem;
-  height: 1.85rem;
+  background: rgba(255, 255, 255, 0.95);
+  color: #0e2447;
+  width: 1.7rem;
+  height: 1.7rem;
   border-radius: 999px;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   line-height: 1;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+
+.ef-popup__head-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+  align-items: end;
+}
+
+.ef-popup__dialog--car .ef-popup__head-body {
+  grid-template-columns: minmax(0, 1.2fr) minmax(130px, 0.9fr);
+  gap: 0.5rem;
+}
+
+.ef-popup__copy {
+  padding-bottom: 0.95rem;
+  min-width: 0;
 }
 
 .ef-popup__title {
-  margin: 0 1.5rem 0.4rem;
+  margin: 0 0 0.35rem;
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 3.2vw, 1.55rem);
+  font-size: clamp(1.15rem, 2.8vw, 1.45rem);
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.22;
   color: #ffffff;
 }
 
@@ -5608,22 +5615,135 @@ body {
 }
 
 .ef-popup__sub {
-  margin: 0 auto;
-  max-width: 34ch;
-  font-size: 0.88rem;
+  margin: 0;
+  font-size: 0.84rem;
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 34ch;
+}
+
+.ef-popup__car {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 110px;
+  padding-bottom: 0;
+}
+
+.ef-popup__car img {
+  width: 100%;
+  max-height: 135px;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.28));
 }
 
 .ef-popup__form {
   display: grid;
-  gap: 0.95rem;
-  padding: 1rem 1.05rem 0.95rem;
+  gap: 0.55rem;
+  padding: 0.95rem 1rem 1.05rem;
 }
 
-.ef-popup__vrm-stage {
+.ef-popup__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid #d9e2ee;
+  border-radius: 11px;
+  background: #ffffff;
+  min-height: 2.65rem;
+  overflow: hidden;
+}
+
+.ef-popup__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  flex-shrink: 0;
+  color: #1a6fe8;
+}
+
+.ef-popup__icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.ef-popup__field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: #202733;
+  padding: 0.6rem 0.7rem 0.6rem 0;
+}
+
+.ef-popup__field input::placeholder {
+  color: #93a0b1;
+}
+
+.ef-popup__wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  color: #25d366;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.ef-popup__vrm-box {
+  background: #eef5ff;
+  border-radius: 12px;
+  padding: 0.75rem 0.8rem 0.85rem;
   display: grid;
   gap: 0.55rem;
+  margin-top: 0.15rem;
+}
+
+.ef-popup__vrm-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.ef-popup__vrm-icon {
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 7px;
+  background: #d6e7ff;
+  color: #1a6fe8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ef-popup__vrm-icon svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.ef-popup__vrm-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0e2447;
+}
+
+.ef-popup__vrm-note {
+  margin: 0.12rem 0 0;
+  font-size: 0.74rem;
+  color: #5a6573;
+  line-height: 1.35;
+}
+
+.ef-popup__vrm-row {
+  display: grid;
 }
 
 .ef-popup__plate {
@@ -5632,7 +5752,7 @@ body {
   background: #ffd200;
   border-radius: 7px;
   overflow: hidden;
-  min-height: 2.75rem;
+  min-height: 2.65rem;
   border: 2px solid #ffffff;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 }
@@ -5668,7 +5788,7 @@ body {
   outline: none;
   background: transparent;
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-align: center;
@@ -5680,56 +5800,27 @@ body {
 .ef-popup__plate input::placeholder {
   color: #111111;
   opacity: 0.95;
-}
-
-.ef-popup__instant {
-  appearance: none;
-  border: 0;
-  cursor: pointer;
-  width: 100%;
-  min-height: 2.75rem;
-  border-radius: 8px;
-  background: linear-gradient(180deg, #2196ff 0%, #0d74e6 100%);
-  color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  box-shadow: 0 4px 12px rgba(10, 116, 230, 0.32);
-}
-
-.ef-popup__instant:hover {
-  filter: brightness(1.06);
-}
-
-.ef-popup__instant:disabled {
-  opacity: 0.7;
-  cursor: wait;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .ef-popup__error {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   color: #b42318;
 }
 
 .ef-popup__vehicle {
   display: grid;
-  grid-template-columns: 108px minmax(0, 1fr);
-  gap: 0.75rem;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 0.65rem;
   align-items: start;
-  padding: 0.75rem;
-  border: 1px solid #d7e3f2;
-  border-radius: 12px;
-  background: #f7faff;
 }
 
 .ef-popup__vehicle-media {
-  width: 108px;
-  height: 108px;
+  width: 92px;
+  height: 92px;
   border-radius: 10px;
   background: #ffffff;
   border: 1px solid #e2eaf4;
@@ -5743,7 +5834,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 0.25rem;
+  padding: 0.2rem;
 }
 
 .ef-popup__vehicle-body {
@@ -5757,46 +5848,46 @@ body {
   border-radius: 5px;
   overflow: hidden;
   border: 1.5px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
-  min-height: 1.7rem;
-  margin-bottom: 0.4rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  min-height: 1.55rem;
+  margin-bottom: 0.35rem;
 }
 
 .ef-popup__mini-flag {
-  width: 1.55rem;
-  background: #0b2d78;
+  width: 1.45rem;
+  background: #012169;
   color: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.05rem;
+  gap: 0.04rem;
   font-family: var(--font-display);
-  font-size: 0.42rem;
+  font-size: 0.4rem;
   font-weight: 800;
-  padding: 0.1rem;
+  padding: 0.08rem;
 }
 
 .ef-popup__mini-flag .ef-popup__uj {
-  width: 12px;
+  width: 11px;
   height: 7px;
 }
 
 .ef-popup__mini-reg {
   display: inline-flex;
   align-items: center;
-  padding: 0 0.45rem;
+  padding: 0 0.4rem;
   font-family: var(--font-display);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 900;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: #111111;
 }
 
 .ef-popup__vehicle-name {
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.35rem;
   font-family: var(--font-display);
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   font-weight: 800;
   line-height: 1.25;
   color: #0e2447;
@@ -5807,7 +5898,7 @@ body {
   margin: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.35rem 0.65rem;
+  gap: 0.28rem 0.55rem;
 }
 
 .ef-popup__specs > div {
@@ -5817,9 +5908,9 @@ body {
 .ef-popup__specs dt {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.22rem;
   margin: 0;
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 600;
   color: #6b7585;
   text-transform: uppercase;
@@ -5827,14 +5918,14 @@ body {
 }
 
 .ef-popup__specs dt svg {
-  width: 0.85rem;
-  height: 0.85rem;
+  width: 0.8rem;
+  height: 0.8rem;
   color: #1a6fe8;
 }
 
 .ef-popup__specs dd {
-  margin: 0.1rem 0 0;
-  font-size: 0.82rem;
+  margin: 0.08rem 0 0;
+  font-size: 0.78rem;
   font-weight: 700;
   color: #202733;
   word-break: break-word;
@@ -5845,83 +5936,14 @@ body {
   border: 0;
   background: transparent;
   padding: 0;
-  margin-top: 0.55rem;
+  margin-top: 0.4rem;
   color: #1a6fe8;
   font-family: var(--font-body);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer;
-}
-
-.ef-popup__details-title {
-  margin: 0 0 0.55rem;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: #0e2447;
-}
-
-.ef-popup__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.55rem;
-}
-
-.ef-popup__field {
-  position: relative;
-  display: flex;
-  align-items: center;
-  border: 1px solid #d7dee8;
-  border-radius: 10px;
-  background: #f5f8fc;
-  min-height: 2.7rem;
-  overflow: hidden;
-}
-
-.ef-popup__field--area {
-  align-items: flex-start;
-  margin-top: 0.55rem;
-  min-height: 4.5rem;
-}
-
-.ef-popup__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.4rem;
-  flex-shrink: 0;
-  color: #1a6fe8;
-  padding-top: 0.15rem;
-}
-
-.ef-popup__icon svg {
-  width: 1.05rem;
-  height: 1.05rem;
-}
-
-.ef-popup__field input,
-.ef-popup__field textarea {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: none;
-  resize: vertical;
-  background: transparent;
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  color: #202733;
-  padding: 0.65rem 0.7rem 0.65rem 0;
-}
-
-.ef-popup__field textarea {
-  padding-top: 0.7rem;
-}
-
-.ef-popup__field input::placeholder,
-.ef-popup__field textarea::placeholder {
-  color: #8a94a3;
 }
 
 .ef-popup__submit {
@@ -5929,57 +5951,23 @@ body {
   border: 0;
   cursor: pointer;
   width: 100%;
-  min-height: 3rem;
-  border-radius: 10px;
+  min-height: 2.85rem;
+  border-radius: 999px;
   background: linear-gradient(180deg, #2a82f0 0%, #1a6fe8 100%);
   color: #ffffff;
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.7rem 0.85rem;
+  margin-top: 0.2rem;
   box-shadow: 0 6px 16px rgba(26, 111, 232, 0.28);
 }
 
 .ef-popup__submit:hover {
   filter: brightness(1.05);
-}
-
-.ef-popup__submit-icon {
-  display: inline-flex;
-  color: #ffd200;
-}
-
-.ef-popup__submit-icon svg {
-  width: 1.15rem;
-  height: 1.15rem;
-}
-
-.ef-popup__trust {
-  margin: 0;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.45rem;
-  padding: 0.55rem 0.15rem 0.2rem;
-  font-size: 0.76rem;
-  line-height: 1.4;
-  color: #5a6573;
-  text-align: left;
-}
-
-.ef-popup__trust-icon {
-  display: inline-flex;
-  color: #1a6fe8;
-  flex-shrink: 0;
-  margin-top: 0.05rem;
-}
-
-.ef-popup__trust-icon svg {
-  width: 0.95rem;
-  height: 0.95rem;
 }
 
 .guide-card[role="button"],
@@ -5989,32 +5977,47 @@ body {
 
 @media (max-width: 640px) {
   .ef-popup {
-    padding: 0.55rem;
+    padding: 0.5rem;
     align-items: flex-start;
-    padding-top: 0.75rem;
+    padding-top: 0.65rem;
   }
 
   .ef-popup__dialog {
     width: 100%;
     max-height: 96vh;
-    border-radius: 14px;
+    border-radius: 18px;
   }
 
   .ef-popup__head {
-    border-radius: 14px 14px 0 0;
+    border-radius: 18px 18px 0 0;
+    text-align: center;
   }
 
-  .ef-popup__grid {
+  .ef-popup__head-top {
+    text-align: left;
+  }
+
+  .ef-popup__dialog--car .ef-popup__head-body {
     grid-template-columns: 1fr;
+    text-align: center;
   }
 
-  .ef-popup__vehicle {
-    grid-template-columns: 88px minmax(0, 1fr);
+  .ef-popup__copy {
+    padding-bottom: 0.15rem;
   }
 
-  .ef-popup__vehicle-media {
-    width: 88px;
-    height: 88px;
+  .ef-popup__sub {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ef-popup__car {
+    order: 2;
+    min-height: 100px;
+  }
+
+  .ef-popup__car img {
+    max-height: 120px;
   }
 
   .ef-popup__plate {
@@ -6025,9 +6028,13 @@ body {
     font-size: 1.1rem;
   }
 
-  .ef-popup__submit {
-    font-size: 0.88rem;
-    text-align: center;
+  .ef-popup__vehicle {
+    grid-template-columns: 78px minmax(0, 1fr);
+  }
+
+  .ef-popup__vehicle-media {
+    width: 78px;
+    height: 78px;
   }
 }
 
