@@ -1005,14 +1005,14 @@ img {
 }
 
 .ef-inline-link {
-  color: var(--ef-blue-deep);
-  /* TEMP: redirects disabled — keep label style, no underline affordance */
+  /* Links disabled — render as body text, not link blue */
+  color: inherit;
   text-decoration: none;
-  text-underline-offset: 2px;
+  font-weight: inherit;
 }
 
 .ef-inline-link:hover {
-  color: var(--ef-blue-deep);
+  color: inherit;
 }
 
 /* Band A: Models */
@@ -1239,7 +1239,7 @@ img {
 }
 
 .city-prices .ef-inline-link {
-  color: #8cc8ff;
+  color: inherit;
 }
 
 .price-table-wrap {

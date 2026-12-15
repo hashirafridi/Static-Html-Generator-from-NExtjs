@@ -4,6 +4,7 @@ import { cityHeaderImage } from "./cityImage";
 import {
   resolveGuideCardImage,
   resolveModelImage,
+  diversifyCardImages,
 } from "./modelImage";
 import { resolveModelHref } from "./modelHref";
 
@@ -178,19 +179,22 @@ function parseModelsSection(section, brand) {
 
   const parts = section.body.split(/^###\s+/m);
   const intro = splitParagraphs(parts[0] || "");
-  const cards = parts.slice(1).map((rawCard) => {
-    const nl = rawCard.indexOf("\n");
-    const title = (nl === -1 ? rawCard : rawCard.slice(0, nl)).trim();
-    const body = nl === -1 ? "" : rawCard.slice(nl + 1).trim();
-    const paragraphs = splitParagraphs(body);
+  const cards = diversifyCardImages(
+    brand,
+    parts.slice(1).map((rawCard) => {
+      const nl = rawCard.indexOf("\n");
+      const title = (nl === -1 ? rawCard : rawCard.slice(0, nl)).trim();
+      const body = nl === -1 ? "" : rawCard.slice(nl + 1).trim();
+      const paragraphs = splitParagraphs(body);
 
-    return {
-      title,
-      paragraphs,
-      image: resolveModelImage(brand, title),
-      href: resolveModelHref(brand, title),
-    };
-  });
+      return {
+        title,
+        paragraphs,
+        image: resolveModelImage(brand, title),
+        href: resolveModelHref(brand, title),
+      };
+    })
+  );
 
   const { lead, accent } = withAccentFallback(
     section.heading,
@@ -1679,25 +1683,28 @@ function parseGuidesSection(section, { brand, modelImages = [] } = {}) {
     ),
   ];
 
-  const cards = linkMatches
-    .map((m, i) => {
-      const title = m[1].trim();
-      const href = m[2].trim();
-      // Skip about-us / pure service CTAs that belong in S9
-      if (/about-us/i.test(href)) return null;
-      const trailing = (m[3] || "")
-        .replace(/^[\s.:–—-]+/, "")
-        .replace(/\s*—\s*.*$/, "")
-        .trim();
-      return {
-        title,
-        href,
-        blurb: trailing.length > 25 ? trailing : "",
-        image: resolveGuideCardImage(brand, i, modelImages),
-        ctaLabel: "Read the Guide",
-      };
-    })
-    .filter(Boolean);
+  const cards = diversifyCardImages(
+    brand,
+    linkMatches
+      .map((m, i) => {
+        const title = m[1].trim();
+        const href = m[2].trim();
+        // Skip about-us / pure service CTAs that belong in S9
+        if (/about-us/i.test(href)) return null;
+        const trailing = (m[3] || "")
+          .replace(/^[\s.:–—-]+/, "")
+          .replace(/\s*—\s*.*$/, "")
+          .trim();
+        return {
+          title,
+          href,
+          blurb: trailing.length > 25 ? trailing : "",
+          image: resolveGuideCardImage(brand, i, modelImages),
+          ctaLabel: "Read the Guide",
+        };
+      })
+      .filter(Boolean)
+  );
 
   const plainParas = paragraphs.filter(
     (p) =>

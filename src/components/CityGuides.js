@@ -91,26 +91,19 @@ export default function CityGuides({ section, cityImage, brand }) {
           <div
             className={`city-s10__cards city-s10__cards--${Math.min(cards.length, 3)}`}
           >
-            {cards.map((card, index) => {
-              // Middle card: use a differently coloured BMW so it doesn’t match neighbours
-              const imageSrc =
-                index === 1 && /bmw/i.test(String(brand || ""))
-                  ? "/models-images/bmw-m4.webp"
-                  : card.image;
-
-              return (
+            {cards.map((card) => (
               <OpenQuoteButton
                 key={card.href || card.title}
                 as="article"
                 className="guide-card"
                 brand={brand}
-                image={imageSrc}
+                image={card.image}
                 vehicleLabel={brand}
               >
                 <span className="guide-card__stripe" aria-hidden="true" />
                 <div className="guide-card__media">
                   <Image
-                    src={imageSrc}
+                    src={card.image}
                     alt=""
                     fill
                     sizes="(max-width: 900px) 50vw, 320px"
@@ -125,8 +118,7 @@ export default function CityGuides({ section, cityImage, brand }) {
                   ) : null}
                 </div>
               </OpenQuoteButton>
-              );
-            })}
+            ))}
           </div>
         )}
 
